@@ -1,0 +1,3 @@
+[submodule "skills/awesome-ai-viz"]
+	path = skills/awesome-ai-viz
+	url = https://github.com/gongnyang/awesome-ai-infographics
