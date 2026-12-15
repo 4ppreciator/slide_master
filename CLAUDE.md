@@ -20,3 +20,13 @@
   - 웹·HTML 발표 팩: `skills/design-diversity/design-packs/{slug}/template/index.html`
   - 미리보기: `skills/design-diversity/design-packs/{slug}/preview.webp`, `pages/`
 - 서브모듈 안의 `CLAUDE.md`와 `.claude/skills/`는 팩 카탈로그를 만드는 쪽의 도구라 여기서는 쓰지 않는다.
+
+### awesome-ai-motion (모션 효과 637개, 클립 렌더)
+- 위치: `skills/awesome-ai-motion`
+- 명령(`node scripts/render.mjs`, `jq ... index.json`)은 스킬 폴더 안으로 `cd`한 뒤 실행한다.
+- 렌더는 `npm install` 없이 된다. 이 환경에 있는 Playwright·Chromium·ffmpeg를 그대로 쓴다.
+  `npx playwright install`은 실행하지 않는다.
+- 원본 예제를 덮어쓰지 않도록 `effects/<slug>/index.html`을 작업 폴더로 복사하고 `--out`을 꼭 준다.
+- `--text`의 줄바꿈은 실제 줄바꿈 문자여야 한다. bash에서는 `--text $'첫 줄\n둘째 줄'`로 넘긴다.
+  `"첫 줄\n둘째 줄"`처럼 쓰면 `\n`이 글자로 찍힌다. 줄 수는 HTML의 문구 자리 수와 같아야 한다.
+- 결과물은 `clip.mp4`, `preview.gif`, `poster.jpg`이고 기본 크기는 1280×720(16:9)이다.
