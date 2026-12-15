@@ -1,3 +1,7 @@
 [submodule "skills/awesome-ai-viz"]
 	path = skills/awesome-ai-viz
 	url = https://github.com/gongnyang/awesome-ai-infographics
+[submodule "skills/design-diversity"]
+	path = skills/design-diversity
+	url = https://github.com/epoko77-ai/design-diversity
+	shallow = true
