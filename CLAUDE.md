@@ -30,3 +30,11 @@
 - `--text`의 줄바꿈은 실제 줄바꿈 문자여야 한다. bash에서는 `--text $'첫 줄\n둘째 줄'`로 넘긴다.
   `"첫 줄\n둘째 줄"`처럼 쓰면 `\n`이 글자로 찍힌다. 줄 수는 HTML의 문구 자리 수와 같아야 한다.
 - 결과물은 `clip.mp4`, `preview.gif`, `poster.jpg`이고 기본 크기는 1280×720(16:9)이다.
+
+### isometric-technical-drawing (아이소메트릭 기술 도해 SVG)
+- 위치: `skills/smintfy-skills/skills/isometric-technical-drawing` (저장소 전체는 `skills/smintfy-skills`)
+- `scripts/isometric.js`는 의존성 없는 ES 모듈이다. 작업 폴더로 복사해 쓰고 원본은 고치지 않는다.
+- 예제: 스킬 폴더 안에서 `node assets/example.mjs 5 2 > /작업폴더/example.svg`
+- 스킬 문서의 `chrome --headless ...` 명령은 이 환경에 `chrome`이 없어서 안 된다.
+  PNG 확인은 Playwright로 한다: `chromium.launch()` → `page.goto('file://...svg')` → `page.screenshot()`.
+- 색은 스킬이 정하지 않는다. 덱·카드뉴스 테마의 색을 `--iso-surface`, `--iso-ink`, `--iso-accent`에 넣는다.

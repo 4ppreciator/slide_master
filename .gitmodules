@@ -9,3 +9,7 @@
 	path = skills/awesome-ai-motion
 	url = https://github.com/gongnyang/awesome-ai-motion
 	shallow = true
+[submodule "skills/smintfy-skills"]
+	path = skills/smintfy-skills
+	url = https://github.com/Smintfy/skills
+	shallow = true
