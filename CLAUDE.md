@@ -35,6 +35,7 @@
 - 위치: `skills/smintfy-skills/skills/isometric-technical-drawing` (저장소 전체는 `skills/smintfy-skills`)
 - `scripts/isometric.js`는 의존성 없는 ES 모듈이다. 작업 폴더로 복사해 쓰고 원본은 고치지 않는다.
 - 예제: 스킬 폴더 안에서 `node assets/example.mjs 5 2 > /작업폴더/example.svg`
-- 스킬 문서의 `chrome --headless ...` 명령은 이 환경에 `chrome`이 없어서 안 된다.
-  PNG 확인은 Playwright로 한다: `chromium.launch()` → `page.goto('file://...svg')` → `page.screenshot()`.
+- 스킬 문서의 `chrome --headless ...` 명령은 이 환경에서 `chrome` 대신 `google-chrome`으로 쓰고
+  `--no-sandbox`를 붙인다. 업데이트 확인 접속이 막혔다는 오류가 찍혀도 PNG는 정상으로 나온다.
+  Playwright(`chromium.launch()` → `page.goto('file://...svg')` → `page.screenshot()`)로 찍어도 된다.
 - 색은 스킬이 정하지 않는다. 덱·카드뉴스 테마의 색을 `--iso-surface`, `--iso-ink`, `--iso-accent`에 넣는다.
