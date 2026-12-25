@@ -41,12 +41,12 @@
 - Produces: `checkDeck(browser, deck, outDir) → {slides, problems:[{slide, kind, text}]}`, kind는 위에 더해 `outside`, `overflow`, `overlap`
 - Produces: 레이아웃 클래스 `cover`, `divider`, `content`, `compare`, `figure`, `chart`
 
-- [ ] **Step 1:** 고정 덱(fixture)을 만든다: `정상 덱`(세로 묶음 포함 3장), `outside`, `overflow`, `overlap`, `fragment`, `missing`, `external`
-- [ ] **Step 2:** 실패하는 테스트를 쓴다: 정상 덱은 `slides === 3`, `problems` 빈 배열, PNG 3개. 나머지는 각각 해당 kind와 슬라이드 번호 1개. 없는 덱은 `/정상 덱/`이 담긴 오류
-- [ ] **Step 3:** `node --test test/` 실행. Expected: FAIL, `Cannot find module '../scripts/check.cjs'`
-- [ ] **Step 4:** vendor, theme, scripts를 구현한다. 글자 위치는 텍스트 노드의 `Range.getClientRects()`로 잰다
-- [ ] **Step 5:** `node --test test/` 실행. Expected: PASS
-- [ ] **Step 6:** 커밋
+- [x] **Step 1:** 고정 덱(fixture)을 만든다: `정상 덱`(세로 묶음 포함 3장), `outside`, `overflow`, `overlap`, `fragment`, `missing`, `external`
+- [x] **Step 2:** 실패하는 테스트를 쓴다: 정상 덱은 `slides === 3`, `problems` 빈 배열, PNG 3개. 나머지는 각각 해당 kind와 슬라이드 번호 1개. 없는 덱은 `/정상 덱/`이 담긴 오류
+- [x] **Step 3:** `node --test test/` 실행. Expected: FAIL, `Cannot find module '../scripts/check.cjs'`
+- [x] **Step 4:** vendor, theme, scripts를 구현한다. 글자 위치는 텍스트 노드의 `Range.getClientRects()`로 잰다
+- [x] **Step 5:** `node --test test/` 실행. Expected: PASS
+- [x] **Step 6:** 커밋
 
 ### Task 2: PDF 명령
 
@@ -58,10 +58,10 @@
 - Consumes: `findDecks`, `openDeck`
 - Produces: `exportPdf(browser, deck, outDir) → {file, pages}`
 
-- [ ] **Step 1:** 실패하는 테스트: `정상 덱`의 `pages === 3`, 파일이 있고, PDF의 MediaBox가 16:9. `fragment` 덱은 1쪽
-- [ ] **Step 2:** `node --test test/` 실행. Expected: FAIL, 모듈 없음
-- [ ] **Step 3:** `?view=print`로 열고 `page.pdf({preferCSSPageSize:true, printBackground:true})`로 구현
-- [ ] **Step 4:** `node --test test/` 실행. Expected: PASS. 커밋
+- [x] **Step 1:** 실패하는 테스트: `정상 덱`의 `pages === 3`, 파일이 있고, PDF의 MediaBox가 16:9. `fragment` 덱은 1쪽
+- [x] **Step 2:** `node --test test/` 실행. Expected: FAIL, 모듈 없음
+- [x] **Step 3:** `?view=print`로 열고 `page.pdf({preferCSSPageSize:true, printBackground:true})`로 구현
+- [x] **Step 4:** `node --test test/` 실행. Expected: PASS. 커밋
 
 ### Task 3: 샘플 덱
 
@@ -69,10 +69,10 @@
 - Create: `decks/sample/index.html`
 - Test: `test/sample.test.cjs`
 
-- [ ] **Step 1:** 실패하는 테스트: 여섯 레이아웃 클래스가 모두 있고 `checkDeck` 문제가 없음
-- [ ] **Step 2:** 이 저장소 사용법을 내용으로 샘플 덱을 쓴다. 숫자는 저장소에서 잰 실제 값만 쓴다
-- [ ] **Step 3:** 캡처와 PDF를 눈으로 확인하고 고친다. 발표자 노트 창(S 키)도 `file://`에서 확인
-- [ ] **Step 4:** `node --test test/` 실행. Expected: PASS. 커밋
+- [x] **Step 1:** 실패하는 테스트: 여섯 레이아웃 클래스가 모두 있고 `checkDeck` 문제가 없음
+- [x] **Step 2:** 이 저장소 사용법을 내용으로 샘플 덱을 쓴다. 숫자는 저장소에서 잰 실제 값만 쓴다
+- [x] **Step 3:** 캡처와 PDF를 눈으로 확인하고 고친다. 발표자 노트 창(S 키)도 `file://`에서 확인
+- [x] **Step 4:** `node --test test/` 실행. Expected: PASS. 커밋
 
 ### Task 4: 사용 설명과 manual 폴더
 
@@ -80,5 +80,5 @@
 - Modify: `README.md`
 - Create: `manual/original/.gitkeep`, `manual/edited/.gitkeep`
 
-- [ ] **Step 1:** README에 새 덱 만들기, 발표하기, 두 명령, pptx 직접 수정 규칙을 쓴다. 적은 명령은 모두 실행해 본다
-- [ ] **Step 2:** 전체 테스트 후 커밋, 푸시
+- [x] **Step 1:** README에 새 덱 만들기, 발표하기, 두 명령, pptx 직접 수정 규칙을 쓴다. 적은 명령은 모두 실행해 본다
+- [x] **Step 2:** 전체 테스트 후 커밋, 푸시

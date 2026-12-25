@@ -5,6 +5,15 @@ const { pathToFileURL } = require('node:url');
 const REPO = path.join(__dirname, '..');
 const SIZE = { width: 1920, height: 1080 };
 
+const LABEL = {
+  outside: '화면 가장자리를 벗어난 글자',
+  overflow: '상자 밖으로 넘친 글자',
+  overlap: '서로 겹친 글자',
+  missing: '불러오지 못한 파일',
+  external: '인터넷이 필요한 파일',
+  script: '스크립트 오류',
+};
+
 /** decks/ 안에서 index.html이 있는 폴더를 찾는다. 이름을 주지 않으면 전부. */
 function findDecks(root, names) {
   const dir = path.join(root, 'decks');
@@ -64,4 +73,4 @@ async function cli(run) {
   }
 }
 
-module.exports = { SIZE, findDecks, openDeck, cli };
+module.exports = { LABEL, findDecks, openDeck, cli };

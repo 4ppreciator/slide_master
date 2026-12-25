@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코드로 만드는 슬라이드</title>
+<link rel="stylesheet" href="../../vendor/reveal/reset.css">
+<link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+<link rel="stylesheet" href="../../theme/theme.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <h1>코드로 만드는 슬라이드</h1>
+  <p>slide_master 사용법과 여섯 가지 레이아웃</p>
+  <aside class="notes">이 덱은 사용 설명서이면서 레이아웃 견본입니다. S 키를 누르면 이 노트가 따로 열립니다.</aside>
+</section>
+
+<section class="divider">
+  <h2>덱 만들기</h2>
+  <p>폴더를 복사하고, 슬라이드를 고치고, 바로 엽니다</p>
+</section>
+
+<section class="content">
+  <h2>덱 하나는<br>폴더 하나입니다</h2>
+  <ol>
+    <li><code>decks/sample</code> 폴더를 복사해 새 이름을 붙입니다.</li>
+    <li>그 안의 <code>index.html</code>을 고칩니다.</li>
+    <li>브라우저로 엽니다. 인터넷은 필요 없습니다.</li>
+  </ol>
+  <p>덱에 쓰는 이미지는 같은 폴더에 함께 둡니다.</p>
+  <aside class="notes">theme 폴더와 vendor 폴더를 상대 경로로 불러오기 때문에 덱 폴더만 따로 떼어 보내면 디자인이 빠집니다. 다른 사람에게는 PDF로 보내세요.</aside>
+</section>
+
+<section class="content">
+  <h2>슬라이드 한 장은 section 하나입니다</h2>
+  <pre><code>&lt;section class="figure"&gt;
+  &lt;h2&gt;제목&lt;/h2&gt;
+  &lt;p class="number"&gt;40&lt;small&gt;px&lt;/small&gt;&lt;/p&gt;
+  &lt;div class="about"&gt;…&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+  <p>레이아웃은 <code>class</code>로 고릅니다. <code>cover</code>, <code>divider</code>, <code>content</code>, <code>compare</code>, <code>figure</code>, <code>chart</code> 여섯 가지가 있습니다.</p>
+  <aside class="notes">다음 장이 이 코드로 만든 실제 슬라이드입니다.</aside>
+</section>
+
+<section class="figure">
+  <h2>본문 글자는 40px에서 시작합니다</h2>
+  <p class="number">40<small>px</small></p>
+  <div class="about">
+    <p>PowerPoint의 20pt와 같은 크기입니다. 출처와 각주도 28px보다 작게 쓰지 않습니다.</p>
+    <p>내용이 넘치면 글자를 줄이지 말고 문장을 줄이거나 슬라이드를 나눕니다.</p>
+  </div>
+</section>
+
+<section class="compare">
+  <h2>직접 만든 덱은 코드를, 받은 덱은 파일을 고칩니다</h2>
+  <div>
+    <h3>코드로 만든 덱</h3>
+    <ul>
+      <li><code>decks/</code>에 있는 HTML이 원본입니다.</li>
+      <li>색과 글꼴은 <code>theme/</code>에서 한 번에 바꿉니다.</li>
+      <li>PDF는 언제든 다시 뽑을 수 있습니다.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>받은 pptx</h3>
+    <ul>
+      <li>원본은 <code>manual/original/</code>에 둡니다.</li>
+      <li>수정본은 <code>manual/edited/</code>에 둡니다.</li>
+      <li>원래 파일의 디자인을 따릅니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="divider">
+  <h2>발표하고 나누기</h2>
+  <p>브라우저에서 발표하고 PDF로 보냅니다</p>
+</section>
+
+<section class="content">
+  <h2>발표할 때 쓰는 키</h2>
+  <dl class="keys">
+    <dt>→</dt><dd>다음 슬라이드</dd>
+    <dt>F</dt><dd>전체 화면</dd>
+    <dt>S</dt><dd>발표자 노트와 다음 장 미리보기</dd>
+    <dt>B</dt><dd>화면 잠시 끄기</dd>
+    <dt>Esc</dt><dd>슬라이드 목록 보기</dd>
+  </dl>
+  <aside class="notes">발표자 노트 창을 노트북 화면에 두고, 발표 창을 프로젝터 화면에서 전체 화면으로 띄웁니다.</aside>
+</section>
+
+<section class="chart">
+  <h2>용량의 대부분은 한글 글꼴입니다</h2>
+  <ul class="bars">
+    <li class="focus" style="--v: 100"><span>Pretendard 글꼴</span><b>2,058KB</b></li>
+    <li style="--v: 11.7"><span>reveal.js 발표 기능</span><b>241KB</b></li>
+    <li style="--v: 0.4"><span>테마</span><b>8KB</b></li>
+    <li style="--v: 0.2"><span>이 샘플 덱</span><b>5KB</b></li>
+  </ul>
+  <p class="small">글꼴을 저장소에 넣어 두어 어느 PC에서나 같은 모양으로 보입니다. 2026년 12월 25일 파일 크기 기준.</p>
+</section>
+
+<section class="content">
+  <h2>보내기 전에 검사합니다</h2>
+  <pre><code>npm run check sample</code></pre>
+  <p>모든 슬라이드를 캡처하고, 넘치거나 겹친 글자와 빠진 이미지를 슬라이드 번호와 함께 알려줍니다.</p>
+  <pre><code>npm run pdf sample</code></pre>
+  <p>슬라이드마다 한 쪽인 PDF를 만듭니다. 두 명령의 결과는 <code>output/</code>에 쌓입니다.</p>
+</section>
+
+</div></div>
+<script src="../../vendor/reveal/reveal.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script src="../../theme/deck.js"></script>
+</body>
+</html>

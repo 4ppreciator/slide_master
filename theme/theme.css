@@ -21,6 +21,7 @@
   --size-figure: 460px;
   --size-title: 72px;
   --size-sub: 52px;
+  --size-lead: 46px;
   --size-body: 40px;
   --size-small: 28px;
 
@@ -29,8 +30,8 @@
 }
 
 /* ── 바탕 ── */
-body {
-  background: #000;
+body.reveal-viewport {
+  background: #000; /* 16:9가 아닌 화면에서 남는 자리 */
 }
 
 .reveal {
@@ -52,6 +53,7 @@ body {
   --text: var(--ink);
   --text-quiet: var(--quiet);
   --pad: var(--edge-y) var(--edge-x);
+  --sheet: 720px 405px no-repeat; /* 표지와 구역 구분의 겹친 프레임 */
 
   box-sizing: border-box;
   width: 1920px;
@@ -78,7 +80,7 @@ html.reveal-print .reveal .slides section:not(.stack) {
   font-size: var(--size-small);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--text-quiet);
+  color: var(--number, var(--text-quiet));
 }
 
 /* ── 글자 ── */
@@ -129,6 +131,7 @@ html.reveal-print .reveal .slides section:not(.stack) {
 .reveal pre {
   padding: 32px 40px;
   background: var(--lilac);
+  font-size: 36px;
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -140,6 +143,12 @@ html.reveal-print .reveal .slides section:not(.stack) {
   --text-quiet: #cdbfd5;
   align-content: end;
   gap: 40px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 1380px 430px / var(--sheet),
+    linear-gradient(#8c5a86, #8c5a86) 1290px 320px / var(--sheet),
+    linear-gradient(#66386b, #66386b) 1200px 210px / var(--sheet),
+    linear-gradient(#4b2355, #4b2355) 1110px 100px / var(--sheet),
+    var(--ground);
 }
 .cover h1 {
   max-width: 1080px;
@@ -153,29 +162,23 @@ html.reveal-print .reveal .slides section:not(.stack) {
   line-height: 1.4;
   color: var(--text-quiet);
 }
-.cover::before {
-  --sheet: 720px 405px no-repeat;
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(var(--gold), var(--gold)) 1380px 430px / var(--sheet),
-    linear-gradient(#8c5a86, #8c5a86) 1290px 320px / var(--sheet),
-    linear-gradient(#66386b, #66386b) 1200px 210px / var(--sheet),
-    linear-gradient(#4b2355, #4b2355) 1110px 100px / var(--sheet);
-}
 
-/* ── 구역 구분: 표지의 맨 앞장이 화면을 채운 모습 ── */
+/* ── 구역 구분: 표지와 색을 뒤집은 짝 ── */
 .reveal .slides section.divider {
   --ground: var(--gold);
   --text: var(--plum);
   --text-quiet: var(--plum);
   align-content: end;
   gap: 32px;
+  background:
+    linear-gradient(var(--plum), var(--plum)) 1380px 430px / var(--sheet),
+    linear-gradient(#e39a00, #e39a00) 1290px 320px / var(--sheet),
+    linear-gradient(#eeaa0c, #eeaa0c) 1200px 210px / var(--sheet),
+    linear-gradient(#f7b91b, #f7b91b) 1110px 100px / var(--sheet),
+    var(--ground);
 }
 .divider h2 {
-  max-width: 1400px;
+  max-width: 1200px;
   font-size: var(--size-divider);
   font-weight: 820;
   line-height: 1.1;
@@ -190,7 +193,12 @@ html.reveal-print .reveal .slides section:not(.stack) {
 .reveal .slides section.content {
   grid-template-columns: 600px 1fr;
   column-gap: 120px;
-  row-gap: 40px;
+  row-gap: 52px;
+  font-size: var(--size-lead);
+}
+.reveal .content ul,
+.reveal .content ol {
+  gap: 40px;
 }
 .content > * {
   grid-column: 2;
@@ -203,6 +211,7 @@ html.reveal-print .reveal .slides section:not(.stack) {
 /* ── 비교: 아래를 가득 채운 두 면 ── */
 .reveal .slides section.compare {
   --pad: var(--edge-y) 0 0;
+  --number: #cdbfd5;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: auto 1fr;
   row-gap: 80px;
@@ -224,9 +233,6 @@ html.reveal-print .reveal .slides section:not(.stack) {
   background: var(--plum);
   color: var(--white);
 }
-.reveal .slides section.compare::after {
-  color: #cdbfd5;
-}
 
 /* ── 큰 숫자 ── */
 .reveal .slides section.figure {
@@ -241,7 +247,7 @@ html.reveal-print .reveal .slides section:not(.stack) {
 }
 .figure > .number {
   align-self: end;
-  margin-left: -0.05em;
+  margin-left: -0.04em;
   font-size: var(--size-figure);
   font-weight: 820;
   line-height: 0.86;
@@ -294,4 +300,20 @@ html.reveal-print .reveal .slides section:not(.stack) {
 }
 .bars .focus b::before {
   background: var(--plum);
+}
+
+/* ── 단축키나 용어 목록 ── */
+.keys {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 28px 48px;
+  align-items: center;
+}
+.keys dt {
+  min-width: 120px;
+  padding: 4px 20px;
+  box-sizing: border-box;
+  background: var(--lilac);
+  font-weight: 760;
+  text-align: center;
 }

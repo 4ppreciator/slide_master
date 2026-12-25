@@ -1,16 +1,7 @@
 // 모든 슬라이드를 캡처하고 글자 넘침, 겹침, 빠진 파일을 찾는다.
 const fs = require('node:fs');
 const path = require('node:path');
-const { openDeck, cli } = require('./lib.cjs');
-
-const LABEL = {
-  outside: '화면 가장자리를 벗어난 글자',
-  overflow: '상자 밖으로 넘친 글자',
-  overlap: '서로 겹친 글자',
-  missing: '불러오지 못한 파일',
-  external: '인터넷이 필요한 파일',
-  script: '스크립트 오류',
-};
+const { LABEL, openDeck, cli } = require('./lib.cjs');
 
 /** 브라우저 안에서 실행된다. 지금 보이는 슬라이드의 글자 위치를 잰다. */
 function inspectSlide() {
@@ -30,7 +21,10 @@ function inspectSlide() {
     while (block !== slide && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
     const range = document.createRange();
     range.selectNodeContents(node);
-    const rects = [...range.getClientRects()].filter((r) => r.width > 1);
+    // 글자 칸의 위아래 12%는 빈 자리라서, 눈에 보이는 높이만 남긴다.
+    const rects = [...range.getClientRects()]
+      .filter((r) => r.width > 1)
+      .map((r) => new DOMRect(r.x, r.y + r.height * 0.12, r.width, r.height * 0.76));
     if (rects.length) blocks.set(block, [...(blocks.get(block) ?? []), ...rects]);
   }
 
