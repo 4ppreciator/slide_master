@@ -1,0 +1,297 @@
+@font-face {
+  font-family: 'Pretendard Variable';
+  src: url('fonts/PretendardVariable.woff2') format('woff2');
+  font-weight: 45 920;
+  font-display: block;
+}
+
+/* ── 여기만 바꾸면 모든 덱이 바뀐다 ── */
+:root {
+  --plum: #34143f;
+  --gold: #ffc629;
+  --white: #ffffff;
+  --lilac: #f1edf4;
+  --ink: #1e1424;
+  --quiet: #6e6177;
+
+  --font: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  --size-cover: 148px;
+  --size-divider: 128px;
+  --size-figure: 460px;
+  --size-title: 72px;
+  --size-sub: 52px;
+  --size-body: 40px;
+  --size-small: 28px;
+
+  --edge-x: 120px;
+  --edge-y: 100px;
+}
+
+/* ── 바탕 ── */
+body {
+  background: #000;
+}
+
+.reveal {
+  font-family: var(--font);
+  font-size: var(--size-body);
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section:not(.stack) {
+  --ground: var(--white);
+  --text: var(--ink);
+  --text-quiet: var(--quiet);
+  --pad: var(--edge-y) var(--edge-x);
+
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  padding: var(--pad);
+  overflow: hidden;
+  align-content: start;
+  background: var(--ground);
+  color: var(--text);
+}
+
+/* PDF로 뽑을 때 reveal.js가 지우는 배치를 되살린다. */
+html.reveal-print .reveal .slides section:not(.stack) {
+  display: grid !important;
+  padding: var(--pad) !important;
+}
+
+/* 쪽 번호. 번호는 deck.js가 붙인다. */
+.reveal .slides section[data-number]:not(.cover, .divider)::after {
+  content: attr(data-number);
+  position: absolute;
+  right: var(--edge-x);
+  bottom: 36px;
+  font-size: var(--size-small);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-quiet);
+}
+
+/* ── 글자 ── */
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.reveal h2 {
+  font-size: var(--size-title);
+}
+.reveal h3 {
+  font-size: var(--size-sub);
+}
+.reveal p {
+  text-wrap: pretty;
+}
+.reveal strong {
+  font-weight: 760;
+}
+.reveal .small {
+  font-size: var(--size-small);
+  color: var(--text-quiet);
+}
+.reveal ul:not(.bars),
+.reveal ol {
+  display: grid;
+  gap: 24px;
+  padding-left: 1.1em;
+}
+.reveal ul:not(.bars) {
+  list-style: disc;
+}
+.reveal ol {
+  list-style: decimal;
+}
+.reveal li::marker {
+  color: var(--text-quiet);
+}
+.reveal code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  letter-spacing: 0;
+}
+.reveal pre {
+  padding: 32px 40px;
+  background: var(--lilac);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ── 표지: 쌓인 슬라이드의 맨 앞장이 치자색 ── */
+.reveal .slides section.cover {
+  --ground: var(--plum);
+  --text: var(--white);
+  --text-quiet: #cdbfd5;
+  align-content: end;
+  gap: 40px;
+}
+.cover h1 {
+  max-width: 1080px;
+  font-size: var(--size-cover);
+  font-weight: 820;
+  line-height: 1.08;
+}
+.cover p {
+  max-width: 1080px;
+  font-size: var(--size-sub);
+  line-height: 1.4;
+  color: var(--text-quiet);
+}
+.cover::before {
+  --sheet: 720px 405px no-repeat;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 1380px 430px / var(--sheet),
+    linear-gradient(#8c5a86, #8c5a86) 1290px 320px / var(--sheet),
+    linear-gradient(#66386b, #66386b) 1200px 210px / var(--sheet),
+    linear-gradient(#4b2355, #4b2355) 1110px 100px / var(--sheet);
+}
+
+/* ── 구역 구분: 표지의 맨 앞장이 화면을 채운 모습 ── */
+.reveal .slides section.divider {
+  --ground: var(--gold);
+  --text: var(--plum);
+  --text-quiet: var(--plum);
+  align-content: end;
+  gap: 32px;
+}
+.divider h2 {
+  max-width: 1400px;
+  font-size: var(--size-divider);
+  font-weight: 820;
+  line-height: 1.1;
+}
+.divider p {
+  max-width: 1100px;
+  font-size: var(--size-sub);
+  line-height: 1.4;
+}
+
+/* ── 본문: 왼쪽에 제목, 오른쪽에 내용 ── */
+.reveal .slides section.content {
+  grid-template-columns: 600px 1fr;
+  column-gap: 120px;
+  row-gap: 40px;
+}
+.content > * {
+  grid-column: 2;
+}
+.content > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 12;
+}
+
+/* ── 비교: 아래를 가득 채운 두 면 ── */
+.reveal .slides section.compare {
+  --pad: var(--edge-y) 0 0;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  row-gap: 80px;
+  align-content: stretch;
+}
+.compare > h2 {
+  grid-column: 1 / -1;
+  padding: 0 var(--edge-x);
+}
+.compare > div {
+  display: grid;
+  align-content: start;
+  gap: 36px;
+  padding: 72px var(--edge-x) var(--edge-y);
+  background: var(--lilac);
+}
+.compare > div:last-of-type {
+  --text-quiet: #cdbfd5;
+  background: var(--plum);
+  color: var(--white);
+}
+.reveal .slides section.compare::after {
+  color: #cdbfd5;
+}
+
+/* ── 큰 숫자 ── */
+.reveal .slides section.figure {
+  --ground: var(--lilac);
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 100px;
+  align-content: stretch;
+}
+.figure > h2 {
+  grid-column: 1 / -1;
+}
+.figure > .number {
+  align-self: end;
+  margin-left: -0.05em;
+  font-size: var(--size-figure);
+  font-weight: 820;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  color: var(--plum);
+}
+.figure > .number small {
+  font-size: 0.3em;
+  letter-spacing: -0.03em;
+}
+.figure > .about {
+  align-self: end;
+  display: grid;
+  gap: 24px;
+  max-width: 760px;
+}
+
+/* ── 차트: <li style="--v: 가장 큰 값 대비 %"> ── */
+.reveal .slides section.chart {
+  grid-template-rows: auto 1fr auto;
+  row-gap: 56px;
+  align-content: stretch;
+}
+.bars {
+  display: grid;
+  align-content: center;
+  gap: 36px;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  align-items: center;
+}
+.bars b {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.bars b::before {
+  content: '';
+  width: calc(var(--v) * 9.6px);
+  min-width: 3px;
+  height: 56px;
+  border-radius: 0 4px 4px 0;
+  background: #93809f;
+}
+.bars .focus {
+  font-weight: 760;
+}
+.bars .focus b::before {
+  background: var(--plum);
+}

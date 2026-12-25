@@ -1,0 +1,13 @@
+{
+  "name": "slide-master",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check.cjs",
+    "pdf": "node scripts/pdf.cjs",
+    "test": "node --test \"test/*.test.cjs\""
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
