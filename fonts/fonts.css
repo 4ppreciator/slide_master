@@ -1,0 +1,61 @@
+/* 모든 글꼴을 등록한다. 화면에 실제로 쓴 글꼴만 불러온다.
+   굵기가 하나뿐인 글꼴은 100 900으로 등록해, 브라우저가 억지로 굵게 그리지 않게 한다. */
+
+/* Pretendard Variable */
+@font-face { font-family: 'Pretendard Variable'; font-weight: 45 920; font-style: normal; font-display: block; src: url('pretendard/PretendardVariable.woff2') format('woff2'); }
+
+/* Wanted Sans Variable */
+@font-face { font-family: 'Wanted Sans Variable'; font-weight: 400 1000; font-style: normal; font-display: block; src: url('wanted-sans/WantedSansVariable.woff2') format('woff2'); }
+
+/* LINE Seed Sans KR */
+@font-face { font-family: 'LINE Seed Sans KR'; font-weight: 100; font-style: normal; font-display: block; src: url('line-seed-kr/LINESeedKR-Th.woff2') format('woff2'); }
+@font-face { font-family: 'LINE Seed Sans KR'; font-weight: 400; font-style: normal; font-display: block; src: url('line-seed-kr/LINESeedKR-Rg.woff2') format('woff2'); }
+@font-face { font-family: 'LINE Seed Sans KR'; font-weight: 700; font-style: normal; font-display: block; src: url('line-seed-kr/LINESeedKR-Bd.woff2') format('woff2'); }
+
+/* IBM Plex Sans KR */
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 100; font-style: normal; font-display: block; src: url('ibm-plex-sans-kr/IBMPlexSansKR-Thin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 200; font-style: normal; font-display: block; src: url('ibm-plex-sans-kr/IBMPlexSansKR-ExtraLight.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 300; font-style: normal; font-display: block; src: url('ibm-plex-sans-kr/IBMPlexSansKR-Light.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 400; font-style: normal; font-display: block; src: url('ibm-plex-sans-kr/IBMPlexSansKR-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 500; font-style: normal; font-display: block; src: url('ibm-plex-sans-kr/IBMPlexSansKR-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 600; font-style: normal; font-display: block; src: url('ibm-plex-sans-kr/IBMPlexSansKR-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 700; font-style: normal; font-display: block; src: url('ibm-plex-sans-kr/IBMPlexSansKR-Bold.woff2') format('woff2'); }
+
+/* Paperlogy */
+@font-face { font-family: 'Paperlogy'; font-weight: 100; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-1Thin.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 200; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-2ExtraLight.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 300; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-3Light.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 400; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-4Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 500; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-5Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 600; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-6SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 700; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-7Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 800; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-8ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 900; font-style: normal; font-display: block; src: url('paperlogy/Paperlogy-9Black.woff2') format('woff2'); }
+
+/* LevelUp */
+@font-face { font-family: 'LevelUp'; font-weight: 400; font-style: normal; font-display: block; src: url('levelup/LevelUp-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'LevelUp'; font-weight: 400; font-style: italic; font-display: block; src: url('levelup/LevelUp-Italic.woff2') format('woff2'); }
+@font-face { font-family: 'LevelUp'; font-weight: 600; font-style: normal; font-display: block; src: url('levelup/LevelUp-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'LevelUp'; font-weight: 600; font-style: italic; font-display: block; src: url('levelup/LevelUp-SemiBoldItalic.woff2') format('woff2'); }
+@font-face { font-family: 'LevelUp'; font-weight: 700; font-style: normal; font-display: block; src: url('levelup/LevelUp-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'LevelUp'; font-weight: 700; font-style: italic; font-display: block; src: url('levelup/LevelUp-BoldItalic.woff2') format('woff2'); }
+
+/* Bithumb Gothic Original */
+@font-face { font-family: 'Bithumb Gothic Original'; font-weight: 100 900; font-style: normal; font-display: block; src: url('bithumb-gothic/BithumbGothic-Original.woff2') format('woff2'); }
+
+/* Bithumb Gothic Basic */
+@font-face { font-family: 'Bithumb Gothic Basic'; font-weight: 100 900; font-style: normal; font-display: block; src: url('bithumb-gothic/BithumbGothic-Basic.woff2') format('woff2'); }
+
+/* Noto Serif KR */
+@font-face { font-family: 'Noto Serif KR'; font-weight: 200 900; font-style: normal; font-display: block; src: url('noto-serif-kr/NotoSerifKR-VF.woff2') format('woff2'); }
+
+/* MaruBuri */
+@font-face { font-family: 'MaruBuri'; font-weight: 200; font-style: normal; font-display: block; src: url('maruburi/MaruBuri-ExtraLight.woff2') format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 300; font-style: normal; font-display: block; src: url('maruburi/MaruBuri-Light.woff2') format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 400; font-style: normal; font-display: block; src: url('maruburi/MaruBuri-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 600; font-style: normal; font-display: block; src: url('maruburi/MaruBuri-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 700; font-style: normal; font-display: block; src: url('maruburi/MaruBuri-Bold.woff2') format('woff2'); }
+
+/* Instrument Serif */
+@font-face { font-family: 'Instrument Serif'; font-weight: 100 900; font-style: normal; font-display: block; src: url('instrument-serif/InstrumentSerif-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-weight: 100 900; font-style: italic; font-display: block; src: url('instrument-serif/InstrumentSerif-Italic.woff2') format('woff2'); }
