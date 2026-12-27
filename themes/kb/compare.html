@@ -68,8 +68,8 @@ section p { margin: 8px 0 20px; }
 <script>
 // 가이드 표에 RGB가 적힌 색
 const YELLOW = '#FFBC00', YELLOW_NEG = '#FFCC00', GRAY = '#60584C', DARK = '#545045';
-// 가이드에 RGB가 없어 이미지에서 추출한 색
-const GOLD = '#816843';
+// RGB 표기가 없어 KB금융그룹 CI 페이지 이미지에서 추출한 색
+const GOLD = '#8D744B';
 // 가이드에 없는 보조색. INK는 KB 그레이를 어둡게, _L은 실버와 골드를 밝게 했다
 const WHITE = '#FFFFFF', INK = '#2B2822', SILVER_L = '#C3C5C6', SILVER_XL = '#F1F2F2', GOLD_L = '#DCC48F', PLUM = '#4A2E4D', PLUM_L = '#B79DB9';
 
@@ -86,31 +86,31 @@ const THEMES = [
     cover: YELLOW, coverInk: INK, coverSub: INK, coverBand: YELLOW, band: '0%',
     rail: YELLOW, railInk: INK, railSub: INK, bg: YELLOW, ink: INK, line: INK,
     hi: INK, lo: '#FFE08A', s: [INK, WHITE, '#9A6500'], key: INK, keyInk: YELLOW_NEG, keySub: WHITE,
-    logo: 'kr-on-yellow', keyLogo: 'kr-on-dark' },
+    logo: 'kr-black', keyLogo: 'kr-negative' },
   { id: 'dark', name: '다크', use: '큰 화면 발표. 어두운 바탕용 네거티브 옐로를 씁니다.',
     ratio: [[INK, '짙은 그레이', 70], [DARK, 'KB 다크 그레이', 18], [WHITE, '흰색', 7], [YELLOW_NEG, '네거티브 옐로', 5]],
     cover: INK, coverInk: YELLOW_NEG, coverSub: WHITE, coverBand: DARK, band: '18%',
     rail: DARK, railInk: WHITE, railSub: WHITE, bg: INK, ink: WHITE, line: '#857F70',
     hi: YELLOW_NEG, lo: '#857F70', s: [YELLOW_NEG, '#DAD7D0', '#857F70'], key: INK, keyInk: YELLOW_NEG, keySub: WHITE,
-    logo: 'kr-on-dark', keyLogo: 'kr-on-dark' },
+    logo: 'kr-negative', keyLogo: 'kr-negative' },
   { id: 'twotone', name: '투톤', use: '제안서와 소개서. 로고의 두 색을 넓은 면으로 맞붙입니다.',
     ratio: [[WHITE, '흰색', 40], [GRAY, 'KB 그레이', 35], [YELLOW, 'KB 옐로', 25]],
     cover: GRAY, coverInk: WHITE, coverSub: WHITE, coverBand: YELLOW, band: '36%',
     rail: GRAY, railInk: WHITE, railSub: WHITE, bg: WHITE, ink: DARK, line: SILVER_L,
     hi: YELLOW, lo: GRAY, s: [YELLOW, GRAY, SILVER_L], key: YELLOW, keyInk: INK, keySub: INK,
-    logo: 'kr-on-dark', keyLogo: 'kr-on-yellow' },
+    logo: 'kr-negative', keyLogo: 'kr-black' },
   { id: 'gold', name: '골드', use: '자산관리와 VIP 대상. 노랑을 빼고 골드로 차분하게 갑니다.',
     ratio: [[WHITE, '흰색', 50], [GOLD, 'KB 골드', 30], [GOLD_L, '밝은 골드', 12], [DARK, 'KB 다크 그레이', 8]],
     cover: GOLD, coverInk: WHITE, coverSub: WHITE, coverBand: GOLD_L, band: '14%',
     rail: GOLD, railInk: WHITE, railSub: WHITE, bg: WHITE, ink: DARK, line: SILVER_L,
     hi: GOLD, lo: GOLD_L, s: [GOLD, GOLD_L, DARK], key: DARK, keyInk: GOLD_L, keySub: WHITE,
-    logo: 'kr-on-dark', keyLogo: 'kr-on-dark' },
+    logo: 'kr-negative', keyLogo: 'kr-negative' },
   { id: 'plum', name: '플럼', use: '젊은 고객, 신사업. 노랑의 반대쪽 색인 자주를 더했습니다. 자주는 KB 가이드에 없는 색입니다.',
     ratio: [[WHITE, '흰색', 45], [PLUM, '플럼', 38], [YELLOW, 'KB 옐로', 12], [PLUM_L, '옅은 플럼', 5]],
     cover: PLUM, coverInk: YELLOW_NEG, coverSub: WHITE, coverBand: YELLOW, band: '7%',
     rail: PLUM, railInk: WHITE, railSub: WHITE, bg: WHITE, ink: PLUM, line: PLUM_L,
     hi: YELLOW, lo: PLUM_L, s: [PLUM, YELLOW, PLUM_L], key: PLUM, keyInk: YELLOW_NEG, keySub: WHITE,
-    logo: 'kr-on-dark', keyLogo: 'kr-on-dark' },
+    logo: 'kr-negative', keyLogo: 'kr-negative' },
 ];
 
 const vars = (t) => Object.entries(t).filter(([, v]) => typeof v === 'string').map(([k, v]) => `--${k}: ${v};`).join(' ');
