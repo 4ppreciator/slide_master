@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글꼴 비교</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+* { box-sizing: border-box; }
+body { max-width: 1400px; margin: 0 auto; padding: 48px 32px; color: #111; background: #fff; font: 16px/1.6 'Pretendard Variable', sans-serif; word-break: keep-all; }
+h1 { margin: 0 0 16px; font-size: 32px; }
+label { display: grid; gap: 6px; font-weight: 600; }
+input { width: 100%; padding: 12px 14px; border: 2px solid #111; font: inherit; font-weight: 400; }
+article { display: grid; grid-template-columns: 220px 1fr 240px; gap: 12px 32px; padding: 28px 0; border-top: 1px solid #ccc; }
+article:first-child { margin-top: 32px; border-top: 4px solid #111; }
+small { display: block; color: #666; font-size: 14px; }
+.title { margin: 0 0 10px; font-size: 44px; line-height: 1.2; overflow-wrap: anywhere; }
+.text { margin: 0; font-size: 20px; }
+.number { font-size: 28px; line-height: 1.35; text-align: right; }
+@media (max-width: 900px) { article { grid-template-columns: 1fr; } .title { font-size: 32px; } .number { text-align: left; } }
+</style>
+</head>
+<body>
+<h1>글꼴 비교</h1>
+<label>제목 문구를 바꾸면 모든 글꼴에 적용됩니다
+  <input id="title" value="좋은 슬라이드는 한 문장만 남긴다 One idea per slide">
+</label>
+<main id="list"></main>
+<script>
+// [이름, 특징, font-family, 제목 굵기, 기울임]
+const FONTS = [
+  ['Pretendard', '고딕, 기본, 본문', "'Pretendard Variable'", 700],
+  ['Wanted Sans', '고딕, 넓은 영문, 큰 숫자', "'Wanted Sans Variable'", 800],
+  ['LINE Seed Sans KR', '고딕, 둥근 영문, 친근함', "'LINE Seed Sans KR'", 700],
+  ['IBM Plex Sans KR', '고딕, 각진 마감, 기술', "'IBM Plex Sans KR'", 700],
+  ['페이퍼로지', '고딕, 네모꼴, 발표용', "'Paperlogy'", 800],
+  ['레벨업', '고딕, 사선으로 자른 획', "'LevelUp'", 700],
+  ['레벨업 이탤릭', '고딕, 7도 기울임', "'LevelUp'", 700, 'italic'],
+  ['빗썸고딕 Original', '고딕, 기울임, 제목 전용', "'Bithumb Gothic Original'", 700],
+  ['빗썸고딕 Basic', '고딕, 네모꼴, 제목 전용', "'Bithumb Gothic Basic'", 700],
+  ['Noto Serif KR', '명조, 단단함, 무게감', "'Noto Serif KR'", 700],
+  ['마루부리', '명조, 부드러움', "'MaruBuri'", 600],
+  ['Instrument Serif + 마루부리', '명조, 우아함, 영문은 Instrument Serif', "'Instrument Serif', 'MaruBuri'", 400],
+];
+const input = document.getElementById('title');
+document.getElementById('list').innerHTML = FONTS.map(([name, note, family, weight, style = 'normal']) => {
+  const font = `font-family: ${family}; font-style: ${style};`;
+  return `<article>
+    <div><strong>${name}</strong><small>${note}</small><small>제목 굵기 ${weight}</small></div>
+    <div style="${font}">
+      <p class="title" style="font-weight: ${weight}"></p>
+      <p class="text">4분기 매출은 전년보다 38% 늘었고, B2B 구독이 성장을 이끌었습니다. Revenue grew 38% year over year, led by B2B.</p>
+    </div>
+    <div class="number" style="${font} font-weight: ${weight}">₩1,284억<br>111,111<br>888,888</div>
+  </article>`;
+}).join('');
+const draw = () => document.querySelectorAll('.title').forEach((el) => { el.textContent = input.value; });
+input.addEventListener('input', draw);
+draw();
+</script>
+</body>
+</html>
