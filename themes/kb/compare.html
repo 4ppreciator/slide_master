@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KB 색 배합 비교</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { max-width: 1680px; margin: 0 auto; padding: 48px 32px 96px; color: #222; background: #e6e6e6; font: 16px/1.6 'Pretendard Variable', sans-serif; word-break: keep-all; }
+h1 { font-size: 32px; line-height: 1.3; }
+.lead { margin: 8px 0 28px; }
+.overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.overview a { color: inherit; text-decoration: none; font-weight: 600; }
+.overview .slide { margin-bottom: 8px; }
+section { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-top: 72px; padding-top: 32px; border-top: 2px solid #222; }
+section h2 { font-size: 28px; line-height: 1.3; }
+section p { margin: 8px 0 20px; }
+.ratio { display: flex; height: 40px; margin-bottom: 16px; }
+.chips { padding: 0; list-style: none; font-size: 14px; }
+.chips li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 5px 0; }
+.chips i { height: 28px; }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 1000px) { section, .slides { grid-template-columns: 1fr; } .overview { grid-template-columns: 1fr 1fr; } }
+
+/* 슬라이드. 1cqw = 슬라이드 폭의 1% */
+.slide { container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; }
+.slide > div { height: 100%; }
+.slide b { display: block; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.slide span { display: block; line-height: 1.5; }
+.cover { display: flex; background: var(--cover); color: var(--coverInk); }
+.cover > div { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 7cqw 0 6cqw 6cqw; }
+.cover > i { width: var(--band); background: var(--coverBand); }
+.cover b { font-size: 6.6cqw; }
+.cover footer { display: flex; justify-content: space-between; align-items: flex-end; padding-right: 5cqw; }
+.slide img { display: block; width: 19cqw; }
+.cover span { font-size: 2.1cqw; color: var(--coverSub); }
+.body { display: grid; grid-template-columns: 34% 1fr; background: var(--bg); color: var(--ink); }
+.rail { padding: 6cqw 3cqw 5cqw 5cqw; background: var(--rail); color: var(--railInk); }
+.rail b { font-size: 3.6cqw; }
+.rail span { margin-top: 2cqw; font-size: 1.9cqw; color: var(--railSub); }
+.plot { display: flex; flex-direction: column; padding: 6cqw 5cqw 5cqw; font-size: 1.9cqw; }
+.bars { flex: 1; display: flex; gap: 4cqw; border-bottom: 1px solid var(--line); }
+.bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+.bars i { border-radius: 4px 4px 0 0; background: var(--lo); }
+.bars div:last-child i { background: var(--hi); }
+.bars div:last-child b { font-size: 3.4cqw; }
+.names { display: flex; gap: 4cqw; margin-top: 1cqw; }
+.names span { flex: 1; text-align: center; }
+.stack { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4cqw; }
+.segments { display: flex; gap: 2px; height: 12cqw; }
+.stack i { display: block; }
+.legend { display: grid; grid-template-columns: repeat(3, 1fr); }
+.legend span { display: grid; grid-template-columns: 1.8cqw 1fr; gap: 0 1cqw; align-items: center; }
+.legend i { height: 1.8cqw; }
+.legend b { grid-column: 2; font-size: 3.6cqw; }
+.key { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 0 6cqw; background: var(--key); color: var(--keyInk); }
+.key img { position: absolute; right: 5cqw; bottom: 6cqw; }
+.key b { font-size: 7.4cqw; }
+.key span { margin-top: 2.4cqw; font-size: 2.3cqw; color: var(--keySub); }
+</style>
+</head>
+<body>
+<h1>KB 색 배합 비교</h1>
+<p class="lead">글꼴, 배치, 문구는 모두 같고 색만 다릅니다. 슬라이드 속 숫자는 예시입니다.</p>
+<nav class="overview" id="overview"></nav>
+<main id="list"></main>
+<script>
+// 가이드 표에 RGB가 적힌 색
+const YELLOW = '#FFBC00', YELLOW_NEG = '#FFCC00', GRAY = '#60584C', DARK = '#545045';
+// 가이드에 RGB가 없어 이미지에서 추출한 색
+const GOLD = '#816843';
+// 가이드에 없는 보조색. INK는 KB 그레이를 어둡게, _L은 실버와 골드를 밝게 했다
+const WHITE = '#FFFFFF', INK = '#2B2822', SILVER_L = '#C3C5C6', SILVER_XL = '#F1F2F2', GOLD_L = '#DCC48F', PLUM = '#4A2E4D', PLUM_L = '#B79DB9';
+
+// ratio: [색, 이름, 권장 비율(%)]
+const THEMES = [
+  { id: 'white', name: '화이트', use: '보고서와 회의 자료. 노랑은 강조할 곳에만 씁니다.',
+    ratio: [[WHITE, '흰색', 78], [SILVER_XL, '옅은 실버', 10], [DARK, 'KB 다크 그레이', 7], [YELLOW, 'KB 옐로', 5]],
+    cover: WHITE, coverInk: DARK, coverSub: GRAY, coverBand: YELLOW, band: '7%',
+    rail: SILVER_XL, railInk: DARK, railSub: GRAY, bg: WHITE, ink: DARK, line: SILVER_L,
+    hi: YELLOW, lo: SILVER_L, s: [YELLOW, GRAY, SILVER_L], key: WHITE, keyInk: DARK, keySub: GRAY,
+    logo: 'kr', keyLogo: 'kr' },
+  { id: 'yellow', name: '옐로', use: '캠페인, 행사, 짧은 발표. 멀리서도 KB로 보입니다.',
+    ratio: [[YELLOW, 'KB 옐로', 75], [INK, '짙은 그레이', 15], [WHITE, '흰색', 10]],
+    cover: YELLOW, coverInk: INK, coverSub: INK, coverBand: YELLOW, band: '0%',
+    rail: YELLOW, railInk: INK, railSub: INK, bg: YELLOW, ink: INK, line: INK,
+    hi: INK, lo: '#FFE08A', s: [INK, WHITE, '#9A6500'], key: INK, keyInk: YELLOW_NEG, keySub: WHITE,
+    logo: 'kr-on-yellow', keyLogo: 'kr-on-dark' },
+  { id: 'dark', name: '다크', use: '큰 화면 발표. 어두운 바탕용 네거티브 옐로를 씁니다.',
+    ratio: [[INK, '짙은 그레이', 70], [DARK, 'KB 다크 그레이', 18], [WHITE, '흰색', 7], [YELLOW_NEG, '네거티브 옐로', 5]],
+    cover: INK, coverInk: YELLOW_NEG, coverSub: WHITE, coverBand: DARK, band: '18%',
+    rail: DARK, railInk: WHITE, railSub: WHITE, bg: INK, ink: WHITE, line: '#857F70',
+    hi: YELLOW_NEG, lo: '#857F70', s: [YELLOW_NEG, '#DAD7D0', '#857F70'], key: INK, keyInk: YELLOW_NEG, keySub: WHITE,
+    logo: 'kr-on-dark', keyLogo: 'kr-on-dark' },
+  { id: 'twotone', name: '투톤', use: '제안서와 소개서. 로고의 두 색을 넓은 면으로 맞붙입니다.',
+    ratio: [[WHITE, '흰색', 40], [GRAY, 'KB 그레이', 35], [YELLOW, 'KB 옐로', 25]],
+    cover: GRAY, coverInk: WHITE, coverSub: WHITE, coverBand: YELLOW, band: '36%',
+    rail: GRAY, railInk: WHITE, railSub: WHITE, bg: WHITE, ink: DARK, line: SILVER_L,
+    hi: YELLOW, lo: GRAY, s: [YELLOW, GRAY, SILVER_L], key: YELLOW, keyInk: INK, keySub: INK,
+    logo: 'kr-on-dark', keyLogo: 'kr-on-yellow' },
+  { id: 'gold', name: '골드', use: '자산관리와 VIP 대상. 노랑을 빼고 골드로 차분하게 갑니다.',
+    ratio: [[WHITE, '흰색', 50], [GOLD, 'KB 골드', 30], [GOLD_L, '밝은 골드', 12], [DARK, 'KB 다크 그레이', 8]],
+    cover: GOLD, coverInk: WHITE, coverSub: WHITE, coverBand: GOLD_L, band: '14%',
+    rail: GOLD, railInk: WHITE, railSub: WHITE, bg: WHITE, ink: DARK, line: SILVER_L,
+    hi: GOLD, lo: GOLD_L, s: [GOLD, GOLD_L, DARK], key: DARK, keyInk: GOLD_L, keySub: WHITE,
+    logo: 'kr-on-dark', keyLogo: 'kr-on-dark' },
+  { id: 'plum', name: '플럼', use: '젊은 고객, 신사업. 노랑의 반대쪽 색인 자주를 더했습니다. 자주는 KB 가이드에 없는 색입니다.',
+    ratio: [[WHITE, '흰색', 45], [PLUM, '플럼', 38], [YELLOW, 'KB 옐로', 12], [PLUM_L, '옅은 플럼', 5]],
+    cover: PLUM, coverInk: YELLOW_NEG, coverSub: WHITE, coverBand: YELLOW, band: '7%',
+    rail: PLUM, railInk: WHITE, railSub: WHITE, bg: WHITE, ink: PLUM, line: PLUM_L,
+    hi: YELLOW, lo: PLUM_L, s: [PLUM, YELLOW, PLUM_L], key: PLUM, keyInk: YELLOW_NEG, keySub: WHITE,
+    logo: 'kr-on-dark', keyLogo: 'kr-on-dark' },
+];
+
+const vars = (t) => Object.entries(t).filter(([, v]) => typeof v === 'string').map(([k, v]) => `--${k}: ${v};`).join(' ');
+const logo = (name) => `<img src="logo/${name}.svg" alt="KB국민은행">`;
+const cover = (t) => `<div class="slide"><div class="cover"><div><b>창구 없이<br>통장을 만드는 사람들</b><footer><span>모바일 가입 현황 보고<br>2026년 4분기</span>${logo(t.logo)}</footer></div><i></i></div></div>`;
+const QUARTERS = [['1분기', 42], ['2분기', 48], ['3분기', 55], ['4분기', 71]];
+const bars = `<div class="slide"><div class="body">
+  <div class="rail"><b>모바일 가입은 4분기에 가장 많았다</b><span>신분증 촬영을 두 번에서 한 번으로 줄인 뒤 늘었습니다.</span></div>
+  <div class="plot"><span>신규 가입 (만 명)</span>
+    <div class="bars">${QUARTERS.map(([, v]) => `<div><b>${v}</b><i style="height: ${v}%"></i></div>`).join('')}</div>
+    <div class="names">${QUARTERS.map(([q]) => `<span>${q}</span>`).join('')}</div></div></div></div>`;
+const PARTS = [['모바일', 58], ['영업점', 27], ['제휴사', 15]];
+const stack = (t) => `<div class="slide"><div class="body">
+  <div class="rail"><b>열 명 중 여섯은 모바일로 가입했다</b><span>영업점은 상담이 필요한 상품에서 여전히 앞섭니다.</span></div>
+  <div class="plot"><span>가입 경로</span><div class="stack">
+    <div class="segments">${PARTS.map(([, v], i) => `<i style="flex: ${v}; background: ${t.s[i]}"></i>`).join('')}</div>
+    <div class="legend">${PARTS.map(([n, v], i) => `<span><i style="background: ${t.s[i]}"></i>${n}<b>${v}%</b></span>`).join('')}</div></div></div></div></div>`;
+const key = (t) => `<div class="slide"><div class="key"><b>창구에서 30분,<br>앱에서 3분</b><span>통장 하나를 만드는 데 걸리는 시간</span>${logo(t.keyLogo)}</div></div>`;
+
+document.getElementById('overview').innerHTML = THEMES.map((t) => `<a href="#${t.id}" style="${vars(t)}">${cover(t)}${t.name}</a>`).join('');
+document.getElementById('list').innerHTML = THEMES.map((t) => `<section id="${t.id}" style="${vars(t)}">
+  <div><h2>${t.name}</h2><p>${t.use}</p>
+    <div class="ratio">${t.ratio.map(([c, , n]) => `<i style="flex: ${n}; background: ${c}"></i>`).join('')}</div>
+    <ul class="chips">${t.ratio.map(([c, n, p]) => `<li><i style="background: ${c}"></i><span>${n} ${p}%</span><code>${c}</code></li>`).join('')}</ul></div>
+  <div class="slides">${cover(t)}${bars}${stack(t)}${key(t)}</div>
+</section>`).join('');
+</script>
+</body>
+</html>
