@@ -5,20 +5,29 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SITE = 'https://koboyo.com/icons';
 export const STYLES = ['original', 'inkbrush', 'blockprint', 'geometric', 'stick', 'cartoon', 'solid'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DICTIONARY = fileURLToPath(new URL('../.claude/skills/koboyo-icons/dictionary.txt', import.meta.url));
 
 const HELP = `koboyo 아이콘 도구
 
-  search "<영어 검색어>"... [--style ${STYLES.join('|')}] [--count 14] [--out 후보.png]
+  find "<뜻/비슷한 말>"... [--style ${STYLES.join('|')}]
+      사전에서 찾는다. 사이트에 접속하지 않는다. 비슷한 말은 "협업/팀워크/함께"처럼 / 로 묶는다.
+  search "<영어 검색어>"... [--style 스타일] [--count 7] [--out 후보.png]
       검색어마다 후보를 한 장의 그림으로 모은다. 그림 속 이름이 get에 넣을 이름이다.
+  learn "<아이콘 이름> | <뜻, 뜻> | <생김새>"...
+      직접 본 아이콘을 사전에 더한다. 이미 있으면 뜻과 확인한 스타일을 합친다.
+  avoid <아이콘 이름> "<이유>"
+      앞으로 고르지 않을 아이콘으로 적는다.
   get <슬라이드 폴더> <아이콘 이름>...
-      Download SVG 버튼으로 받아 <슬라이드 폴더>/icons/ 에 저장한다.
+      <슬라이드 폴더>/icons/ 에 저장한다. 옆 슬라이드 폴더에 있으면 복사하고, 없으면 Download SVG 버튼으로 받는다.
   embed <슬라이드.html>
       <span class="icon" data-icon="이름"></span> 자리에 SVG를 넣는다. 여러 번 실행해도 된다.
+  unembed <슬라이드.html>
+      넣은 SVG를 다시 비운다. 슬라이드를 읽거나 고치기 전에 쓴다.
   png <슬라이드 폴더> [아이콘 이름...] [--color "#1F2A37"] [--size 1024]
       pptx에 넣을 투명 배경 PNG를 <슬라이드 폴더>/icons/png/ 에 만든다. size는 긴 변의 픽셀이다.`;
 
@@ -57,6 +66,51 @@ export function embedIcons(html, loadIcon) {
   return { html: filled, used, skipped: total - used.length };
 }
 
+/** inkbrush-puzzle → { style: 'inkbrush', base: 'puzzle' }. 앞에 스타일이 없으면 original이다. */
+export function splitName(name) {
+  const style = STYLES.slice(1).find((st) => name.startsWith(`${st}-`));
+  return style ? { style, base: name.slice(style.length + 1) } : { style: 'original', base: name };
+}
+export const joinName = (base, style) => (style === 'original' ? base : `${style}-${base}`);
+
+const list = (text = '') => text.split(',').map((t) => t.trim()).filter(Boolean);
+const union = (a, b) => [...new Set([...a, ...b])];
+
+/** 사전 한 줄: 이름 | 뜻 | 생김새 | 확인한 스타일 | 쓰지 않는 이유 */
+export function parseDictionary(text) {
+  return text.split('\n').filter((line) => line.trim() && !line.startsWith('#')).map((line) => {
+    const [base, means, looks, styles, avoid] = line.split('|').map((t) => t.trim());
+    return { base, means: list(means), looks: looks || '', styles: list(styles), avoid: avoid || '' };
+  });
+}
+
+export function formatDictionary(text, entries) {
+  const head = text.split('\n').filter((line) => line.startsWith('#'));
+  const rows = [...entries].sort((a, b) => (a.base < b.base ? -1 : 1))
+    .map((e) => [e.base, e.means.join(', '), e.looks, e.styles.join(', '), e.avoid].join(' | ').replace(/[\s|]+$/, ''));
+  return `${[...head, ...rows].join('\n')}\n`;
+}
+
+/** 새 항목을 더하거나 있던 항목에 합친다. */
+export function learnEntry(entries, name, { means = [], looks = '', avoid = '' }) {
+  const { style, base } = splitName(name);
+  const old = entries.find((e) => e.base === base);
+  if (!old) return [...entries, { base, means, looks, styles: [style], avoid }];
+  const styles = STYLES.filter((st) => union(old.styles, [style]).includes(st));
+  return entries.map((e) => (e === old ? { base, means: union(old.means, means), looks: looks || old.looks, styles, avoid: avoid || old.avoid } : e));
+}
+
+/** 뜻이 같은 것을 앞에, 일부만 겹치는 것을 뒤에 놓는다. */
+export function findEntries(entries, query) {
+  const words = query.toLowerCase().split('/').map((w) => w.trim()).filter(Boolean);
+  const score = (e) => Math.max(0, ...words.map((w) => {
+    if (e.means.some((m) => m.toLowerCase() === w) || e.base === w) return 3;
+    if (e.means.some((m) => m.length > 1 && w.length > 1 && (m.toLowerCase().includes(w) || w.includes(m.toLowerCase())))) return 2;
+    return w.length > 1 && (e.looks.toLowerCase().includes(w) || e.base.split('-').includes(w)) ? 1 : 0;
+  }));
+  return entries.map((e) => [score(e), e]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).map(([, e]) => e);
+}
+
 export function parseArgs(argv) {
   const rest = [];
   const opts = {};
@@ -73,6 +127,54 @@ export function parseArgs(argv) {
 function checkSlug(slug) {
   if (!SLUG.test(slug)) throw new Error(`아이콘 이름이 올바르지 않습니다: ${slug}`);
   return slug;
+}
+
+const readDictionary = () => (fs.existsSync(DICTIONARY) ? fs.readFileSync(DICTIONARY, 'utf8') : '# 이름 | 뜻 | 생김새 | 확인한 스타일 | 쓰지 않는 이유\n');
+
+function checkStyle(style) {
+  if (style && !STYLES.includes(style)) throw new Error(`--style 은 ${STYLES.join(', ')} 중 하나입니다`);
+}
+
+function find(queries, opts) {
+  if (!queries.length) throw new Error('찾을 뜻을 넣어 주세요');
+  checkStyle(opts.style);
+  const entries = parseDictionary(readDictionary());
+  const missing = [];
+  for (const query of queries) {
+    const hits = findEntries(entries, query).filter((e) => !e.avoid).slice(0, 5);
+    if (!hits.length) { missing.push(query); continue; }
+    console.log(`[${query}]`);
+    for (const e of hits) {
+      const style = opts.style || e.styles[0];
+      console.log(`  ${joinName(e.base, style)} : ${e.looks}${e.styles.includes(style) ? '' : ' (이 스타일은 아직 안 봄)'}`);
+    }
+  }
+  if (missing.length) console.log(`사전에 없음: ${missing.join(', ')} → search로 찾고 learn으로 더한다`);
+}
+
+function learn(rows) {
+  if (!rows.length) throw new Error('"<아이콘 이름> | <뜻, 뜻> | <생김새>" 를 넣어 주세요');
+  const text = readDictionary();
+  let entries = parseDictionary(text);
+  const before = entries.length;
+  for (const row of rows) {
+    const [name, means, looks] = row.split('|').map((t) => t.trim());
+    checkSlug(name);
+    const known = entries.some((e) => e.base === splitName(name).base);
+    if (!known && (!list(means).length || !looks)) throw new Error(`처음 넣는 아이콘은 뜻과 생김새가 필요합니다: ${name}`);
+    entries = learnEntry(entries, name, { means: list(means), looks });
+  }
+  fs.writeFileSync(DICTIONARY, formatDictionary(text, entries));
+  console.log(`사전 ${entries.length}개 (새로 ${entries.length - before}개)`);
+}
+
+function avoid(name, reason) {
+  if (!name || !reason) throw new Error('아이콘 이름과 이유를 넣어 주세요');
+  checkSlug(name);
+  const text = readDictionary();
+  const entries = learnEntry(parseDictionary(text), name, { avoid: reason.replace(/[|\n]/g, ' ') });
+  fs.writeFileSync(DICTIONARY, formatDictionary(text, entries));
+  console.log(`앞으로 고르지 않음: ${splitName(name).base}`);
 }
 
 function readIcon(deck, slug) {
@@ -121,7 +223,7 @@ async function trimSvg(page, svg) {
   return cropSvg(svg, box);
 }
 
-async function searchOne(browser, query, style, count) {
+async function searchOne(browser, query, style, count, avoided) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   // 목록의 그림 수백 개는 불러오지 않는다. 보여 줄 후보만 아래에서 따로 받는다.
   await page.route('**/*', (route) => (
@@ -134,10 +236,10 @@ async function searchOne(browser, query, style, count) {
     // 검색이 끝나기 전에는 검색과 무관한 기본 목록이 보이므로, 멈출 때까지 기다린다.
     await page.waitForTimeout(700);
     const common = await page.getByText('That word is on most of the library').count() > 0;
-    const tiles = await page.$$eval('a.tile', (all, n) => all.slice(0, n).map((a) => ({
+    const tiles = (await page.$$eval('a.tile', (all) => all.map((a) => ({
       slug: a.getAttribute('href').split('/').pop(),
       src: a.querySelector('img')?.src,
-    })), count);
+    })))).filter((t) => !avoided.has(splitName(t.slug).base)).slice(0, count);
     const icons = await Promise.all(tiles.map(async ({ slug, src }) => {
       const img = await page.request.get(src);
       return { slug, svg: img.ok() ? await img.text() : '' };
@@ -148,13 +250,14 @@ async function searchOne(browser, query, style, count) {
 
 async function search(queries, opts) {
   if (!queries.length) throw new Error('검색어를 넣어 주세요');
-  if (opts.style && !STYLES.includes(opts.style)) throw new Error(`--style 은 ${STYLES.join(', ')} 중 하나입니다`);
-  const count = Math.min(Number(opts.count) || 14, 42);
+  checkStyle(opts.style);
+  const count = Math.min(Number(opts.count) || 7, 42);
   const out = path.resolve(opts.out || path.join(os.tmpdir(), 'koboyo-search.png'));
+  const avoided = new Set(parseDictionary(readDictionary()).filter((e) => e.avoid).map((e) => e.base));
   await withBrowser(async (browser) => {
     const found = [];
     for (let i = 0; i < queries.length; i += 3) {
-      found.push(...await Promise.all(queries.slice(i, i + 3).map((q) => searchOne(browser, q, opts.style, count))));
+      found.push(...await Promise.all(queries.slice(i, i + 3).map((q) => searchOne(browser, q, opts.style, count, avoided))));
     }
     const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
     const sheet = await browser.newPage({ viewport: { width: 1280, height: 400 } });
@@ -176,10 +279,17 @@ async function get(deck, slugs) {
   if (!deck || !slugs.length) throw new Error('슬라이드 폴더와 아이콘 이름을 넣어 주세요');
   slugs.forEach(checkSlug);
   const dir = path.join(deck, 'icons');
+  const parent = path.dirname(path.resolve(deck));
+  const others = fs.existsSync(parent) ? fs.readdirSync(parent).map((d) => path.join(parent, d, 'icons')) : [];
   const todo = [...new Set(slugs)].filter((slug) => {
-    const have = fs.existsSync(path.join(dir, `${slug}.svg`));
-    if (have) console.log(`이미 있음  ${slug}`);
-    return !have;
+    const file = path.join(dir, `${slug}.svg`);
+    if (fs.existsSync(file)) { console.log(`이미 있음  ${slug}`); return false; }
+    const copy = others.map((d) => path.join(d, `${slug}.svg`)).find((f) => fs.existsSync(f));
+    if (!copy) return true;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(copy, file);
+    console.log(`복사함  ${file}`);
+    return false;
   });
   if (!todo.length) return;
   const failed = [];
@@ -216,15 +326,22 @@ function embed(file) {
   if (skipped) throw new Error(`${skipped}개는 넣지 못했습니다. data-icon 태그는 span, i, div 중 하나이고 안이 비어 있어야 합니다`);
 }
 
+function unembed(file) {
+  if (!file) throw new Error('HTML 파일을 넣어 주세요');
+  const { html, used } = embedIcons(fs.readFileSync(file, 'utf8'), () => '');
+  fs.writeFileSync(file, html);
+  console.log(`${file}: 아이콘 자리 ${used.length}개를 비웠습니다. 고친 뒤 embed를 실행하세요`);
+}
+
 async function png(deck, slugs, opts) {
   if (!deck) throw new Error('슬라이드 폴더를 넣어 주세요');
   const color = opts.color || '#1F2A37';
   if (!/^#[0-9a-f]{6}$/i.test(color)) throw new Error('--color 는 #1F2A37 같은 형식입니다');
   const size = Math.min(Math.max(Number(opts.size) || 1024, 16), 4096);
   const dir = path.join(deck, 'icons');
-  const list = slugs.length ? slugs : (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4));
-  if (!list.length) throw new Error(`${dir} 에 아이콘이 없습니다`);
-  const icons = list.map((slug) => [slug, readIcon(deck, slug)]);
+  const names = slugs.length ? slugs : (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4));
+  if (!names.length) throw new Error(`${dir} 에 아이콘이 없습니다`);
+  const icons = names.map((slug) => [slug, readIcon(deck, slug)]);
   fs.mkdirSync(path.join(dir, 'png'), { recursive: true });
   await withBrowser(async (browser) => {
     const page = await browser.newPage();
@@ -242,9 +359,13 @@ async function png(deck, slugs, opts) {
 
 async function main([command, ...argv]) {
   const { rest, opts } = parseArgs(argv);
+  if (command === 'find') return find(rest, opts);
+  if (command === 'learn') return learn(rest);
+  if (command === 'avoid') return avoid(rest[0], rest.slice(1).join(' '));
   if (command === 'search') return search(rest, opts);
   if (command === 'get') return get(rest[0], rest.slice(1));
   if (command === 'embed') return embed(rest[0]);
+  if (command === 'unembed') return unembed(rest[0]);
   if (command === 'png') return png(rest[0], rest.slice(1), opts);
   console.log(HELP);
   if (command && command !== 'help') process.exitCode = 2;
