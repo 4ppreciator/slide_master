@@ -16,7 +16,8 @@
 | 신문 같은 무게감, 리서치 | Noto Serif KR |
 | 부드러운 명조, 이야기 | 마루부리 |
 | 잡지 같은 우아함, 브랜드 | Instrument Serif + 마루부리 |
-| 표에서 숫자 줄 맞추기 | IBM Plex Sans KR, 페이퍼로지, 레벨업은 그대로. Pretendard, Wanted Sans, 마루부리는 `font-variant-numeric: tabular-nums` |
+| KB 자료 | KB금융 제목체, KB금융 본문체 |
+| 표에서 숫자 줄 맞추기 | IBM Plex Sans KR, 페이퍼로지, 레벨업, KB금융체는 그대로. Pretendard, Wanted Sans, 마루부리는 `font-variant-numeric: tabular-nums` |
 
 ## 목록
 
@@ -33,6 +34,8 @@
 | Noto Serif KR | `'Noto Serif KR'` | 200~900 | 명조. 획이 단단해 크게 써도 힘이 있음 | 파일이 큼(5.9MB). 숫자 폭을 맞출 수 없음 |
 | 마루부리 | `'MaruBuri'` | 200, 300, 400, 600, 700 | 명조. 둥글고 부드러움 | 작은 본문에는 획이 가는 편 |
 | Instrument Serif | `'Instrument Serif'` | 하나와 이탤릭 | 영문 명조. 좁고 우아함 | 한글이 없어 마루부리와 함께 씀. 제목 전용 |
+| KB금융 제목체 | `'KBFG Display'` | 300, 500, 700 | 고딕. 끝을 비스듬히 자른 획, 큰 자소 | **파일이 저장소에 없음**. 아래 설명 참고 |
+| KB금융 본문체 | `'KBFG Text'` | 300, 500, 700 | 고딕. 제목체를 네모틀에 맞춰 다듬음 | 위와 같음 |
 
 한글 글자 수를 적지 않은 한글 글꼴은 11,172자를 모두 지원합니다.
 
@@ -53,9 +56,22 @@
 - 영문만 바꾸려면 영문 글꼴을 먼저 적습니다. `font-family: 'Instrument Serif', 'MaruBuri', serif; font-weight: 400;`
 - 여기 있는 파일은 웹용(WOFF2)입니다. PowerPoint에서 쓰려면 아래 출처에서 설치용 파일(TTF, OTF)을 받으세요.
 
+## KB금융체
+
+KB금융그룹의 전용서체(저작권: KB금융그룹, 윤디자인)입니다. 쓸 권한이 있는 사람만 쓰고, 공개 저장소인 이곳에는 파일을 올리지 않습니다.
+
+- 컴퓨터에 KB금융체가 설치되어 있으면 자동으로 적용됩니다.
+- 설치하지 않았다면 `fonts/kbfg/`에 `KBFGDisplay-Bold.woff`처럼 파일을 넣습니다. 이름은 `fonts.css`에 있고, 이 폴더는 git에서 제외됩니다.
+- 둘 다 없으면 뒤에 적은 Pretendard로 보입니다. 남에게 보낼 때는 PDF나 이미지로 보냅니다.
+
+```css
+h1, h2 { font-family: 'KBFG Display', 'Pretendard Variable', sans-serif; font-weight: 700; }
+body { font-family: 'KBFG Text', 'Pretendard Variable', sans-serif; font-weight: 500; }
+```
+
 ## 출처와 라이선스
 
-모두 SIL Open Font License 1.1입니다. 상업적으로 쓸 수 있고, 글꼴 파일만 따로 팔 수는 없습니다. 전문은 각 폴더의 `LICENSE.txt`에 있습니다.
+KB금융체를 뺀 나머지는 모두 SIL Open Font License 1.1입니다. 상업적으로 쓸 수 있고, 글꼴 파일만 따로 팔 수는 없습니다. 전문은 각 폴더의 `LICENSE.txt`에 있습니다.
 
 | 폴더 | 받은 곳 |
 |---|---|

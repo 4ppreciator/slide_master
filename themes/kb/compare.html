@@ -24,20 +24,20 @@ section p { margin: 8px 0 20px; }
 @media (max-width: 1000px) { section, .slides { grid-template-columns: 1fr; } .overview { grid-template-columns: 1fr 1fr; } }
 
 /* 슬라이드. 1cqw = 슬라이드 폭의 1% */
-.slide { container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; }
+.slide { container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; font-family: 'KBFG Text', 'Pretendard Variable', sans-serif; font-weight: 500; }
 .slide > div { height: 100%; }
-.slide b { display: block; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+.slide b { display: block; font-family: 'KBFG Display', 'Pretendard Variable', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
 .slide span { display: block; line-height: 1.5; }
 .cover { display: flex; background: var(--cover); color: var(--coverInk); }
 .cover > div { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 7cqw 0 6cqw 6cqw; }
 .cover > i { width: var(--band); background: var(--coverBand); }
-.cover b { font-size: 6.6cqw; }
+.cover b { font-size: 6.2cqw; }
 .cover footer { display: flex; justify-content: space-between; align-items: flex-end; padding-right: 5cqw; }
 .slide img { display: block; width: 19cqw; }
 .cover span { font-size: 2.1cqw; color: var(--coverSub); }
 .body { display: grid; grid-template-columns: 34% 1fr; background: var(--bg); color: var(--ink); }
 .rail { padding: 6cqw 3cqw 5cqw 5cqw; background: var(--rail); color: var(--railInk); }
-.rail b { font-size: 3.6cqw; }
+.rail b { font-size: 3.4cqw; }
 .rail span { margin-top: 2cqw; font-size: 1.9cqw; color: var(--railSub); }
 .plot { display: flex; flex-direction: column; padding: 6cqw 5cqw 5cqw; font-size: 1.9cqw; }
 .bars { flex: 1; display: flex; gap: 4cqw; border-bottom: 1px solid var(--line); }
@@ -62,7 +62,7 @@ section p { margin: 8px 0 20px; }
 </head>
 <body>
 <h1>KB 색 배합 비교</h1>
-<p class="lead">글꼴, 배치, 문구는 모두 같고 색만 다릅니다. 슬라이드 속 숫자는 예시입니다.</p>
+<p class="lead">글꼴, 배치, 문구는 모두 같고 색만 다릅니다. 슬라이드 속 숫자는 예시입니다. 글꼴은 KB금융체이고, 없는 컴퓨터에서는 Pretendard로 보입니다.</p>
 <nav class="overview" id="overview"></nav>
 <main id="list"></main>
 <script>

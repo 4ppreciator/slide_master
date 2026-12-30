@@ -59,3 +59,11 @@
 /* Instrument Serif */
 @font-face { font-family: 'Instrument Serif'; font-weight: 100 900; font-style: normal; font-display: block; src: url('instrument-serif/InstrumentSerif-Regular.woff2') format('woff2'); }
 @font-face { font-family: 'Instrument Serif'; font-weight: 100 900; font-style: italic; font-display: block; src: url('instrument-serif/InstrumentSerif-Italic.woff2') format('woff2'); }
+
+/* KB금융체. 전용서체라 파일을 저장소에 올리지 않는다. 설치된 글꼴을 먼저 찾고, 없으면 git에서 제외한 kbfg 폴더의 파일을 쓴다 */
+@font-face { font-family: 'KBFG Display'; font-weight: 300; font-style: normal; font-display: block; src: local('KBFGDisplay-Light'), local('KBFG Display Light'), local('KB금융 제목체 Light'), url('kbfg/KBFGDisplay-Light.woff') format('woff'); }
+@font-face { font-family: 'KBFG Display'; font-weight: 500; font-style: normal; font-display: block; src: local('KBFGDisplay-Medium'), local('KBFG Display Medium'), local('KB금융 제목체 Medium'), url('kbfg/KBFGDisplay-Medium.woff') format('woff'); }
+@font-face { font-family: 'KBFG Display'; font-weight: 700; font-style: normal; font-display: block; src: local('KBFGDisplay-Bold'), local('KBFG Display Bold'), local('KB금융 제목체 Bold'), url('kbfg/KBFGDisplay-Bold.woff') format('woff'); }
+@font-face { font-family: 'KBFG Text'; font-weight: 300; font-style: normal; font-display: block; src: local('KBFGText-Light'), local('KBFG Text Light'), local('KB금융 본문체 Light'), url('kbfg/KBFGText-Light.woff') format('woff'); }
+@font-face { font-family: 'KBFG Text'; font-weight: 500; font-style: normal; font-display: block; src: local('KBFGText-Medium'), local('KBFG Text Medium'), local('KB금융 본문체 Medium'), url('kbfg/KBFGText-Medium.woff') format('woff'); }
+@font-face { font-family: 'KBFG Text'; font-weight: 700; font-style: normal; font-display: block; src: local('KBFGText-Bold'), local('KBFG Text Bold'), local('KB금융 본문체 Bold'), url('kbfg/KBFGText-Bold.woff') format('woff'); }
