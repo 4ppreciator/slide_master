@@ -21,9 +21,8 @@
   - PPT 팩: `skills/design-diversity/design-packs/{slug}/template.pptx`
   - 웹·HTML 발표 팩: `skills/design-diversity/design-packs/{slug}/template/index.html`
   - 미리보기: `skills/design-diversity/design-packs/{slug}/preview.webp`, `pages/`
-- 한글 글꼴 Pretendard: HTML 템플릿은 cdn.jsdelivr.net에서 불러오는데 이 환경에서 막혀 있다.
-  시작 스크립트가 npm의 `pretendard` 패키지로 시스템 글꼴을 설치해 두므로 렌더에는 지장이 없다.
-  콘솔에 jsdelivr 로드 실패가 찍혀도 무시한다.
+- 한글 글꼴 Pretendard: HTML 템플릿은 cdn.jsdelivr.net에서 불러온다. 이 환경 네트워크에서 허용돼 있고,
+  시작 스크립트가 npm의 `pretendard` 패키지로 시스템 글꼴도 설치해 두므로 CDN이 막힌 환경에서도 렌더된다.
 - 서브모듈 안의 `CLAUDE.md`와 `.claude/skills/`는 팩 카탈로그를 만드는 쪽의 도구라 여기서는 쓰지 않는다.
 
 ### awesome-ai-motion (모션 효과 637개, 클립 렌더)
@@ -64,15 +63,15 @@
 ### guizang-ppt (가로 넘김 단일 HTML 덱: 잡지풍·스위스풍)
 - 위치: `skills/guizang-ppt` (스킬 이름 `guizang-ppt-skill`). 스킬 문서의 `<SKILL_ROOT>`는 이 경로.
 - 검사: `node scripts/validate-swiss-deck.mjs`, `node scripts/validate-presenter-mode.mjs`.
-- 템플릿이 motion(cdn.jsdelivr.net)과 lucide(unpkg.com)를 CDN에서 불러온다. 두 곳이 막혀 있으면 이 환경의
-  스크린샷에는 애니메이션과 아이콘이 빠진다. 사용자 브라우저에서는 정상이다.
+- 템플릿이 motion(cdn.jsdelivr.net)과 lucide(unpkg.com)를 CDN에서 불러온다. 두 곳 모두 이 환경 네트워크에서
+  허용돼 있다. 허용이 빠진 환경에서는 스크린샷에 애니메이션과 아이콘이 빠진다.
 
 ### kami (문서·카드·슬라이드 조판, HTML → PDF)
 - 위치: `skills/kami/skills/kami` (저장소 전체는 `skills/kami`). 한국어 템플릿은 `assets/templates/*-ko.html`.
 - 카드뉴스에는 `social-cards-ko.html`(3:4 세로 카드)이 맞는다. 슬라이드 PDF는 `slides-weasy-ko.html`.
 - 점검: `python3 scripts/build.py --doctor`. 마무리 검증: `python3 scripts/build.py --deliver filled.html`.
 - 본명조(Source Han Serif KR)와 TsangerJinKai 글꼴은 저장소 `assets/fonts/`에서 시작 스크립트가 설치한다.
-  `ensure-fonts.sh`의 다운로드 미러는 막혀 있다. TsangerJinKai는 상업적 이용에 라이선스가 필요하다.
+  `ensure-fonts.sh`가 먼저 쓰는 미러(cdn.jsdmirror.com)는 막혀 있어서 내려받지 않고 저장소 파일을 쓴다. TsangerJinKai는 상업적 이용에 라이선스가 필요하다.
 - 서브모듈 안의 `.claude/rules/`와 `AGENTS.md`는 Kami를 개발하는 쪽의 규칙이라 여기서는 따르지 않는다.
 
 ### presenton (Presenton 원격 서버로 PPTX·PDF·PNG 생성)
@@ -80,5 +79,7 @@
   `presenton`(https://api.presenton.ai/skills/mcp).
 - 이 스킬만 작업이 외부 서버에서 이뤄진다. 슬라이드 내용·이미지가 Presenton으로 전송되고, 미리보기 링크는
   24시간 뒤 만료된다. 민감한 자료는 보내지 않는다.
-- 쓰려면 환경 네트워크에서 `api.presenton.ai`가 허용되고, 세션에서 MCP 서버가 연결돼 있어야 한다.
-  연결이 없으면 다른 엔진으로 몰래 바꾸지 말고 사용자에게 알린다.
+- 로그인이나 키가 필요 없다. 환경 네트워크에서 `api.presenton.ai`가 허용돼 있다.
+- 세션 시작 때 MCP 연결이 실패했으면 ToolSearch로 `presenton`을 검색해 다시 연결한다.
+  그래도 연결이 없으면 다른 엔진으로 몰래 바꾸지 말고 사용자에게 알린다.
+- 이미지는 `import_public_image`로 Presenton의 공개 저장소에 복사된다. 사용자 동의 없이 올리지 않는다.
