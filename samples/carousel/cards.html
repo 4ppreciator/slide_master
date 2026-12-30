@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>끝까지 넘기는 카드뉴스 · 4:5 캐러셀</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브리프 기본값: 종이 바탕 · 잉크 · 강조색 하나(장마다 한 곳) · Pretendard */
+  :root { --bg:#F4F1EA; --ink:#1A1A1A; --muted:#6B6B6B; --hair:#D8D3C6; --accent:#E4572E; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#2a2a2a; font-family:Pretendard, sans-serif; color:var(--ink); word-break:keep-all; }
+  .card { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--bg); margin:0 auto 40px; padding:96px 88px; }
+  .card.dark { background:var(--ink); color:var(--bg); }
+  .head { display:flex; justify-content:space-between; font-size:26px; font-weight:600; color:var(--muted); letter-spacing:-.01em; }
+  .dark .head { color:#A9A59B; }
+  .foot { position:absolute; left:88px; right:88px; bottom:72px; display:flex; justify-content:space-between; align-items:center;
+          border-top:2px solid var(--hair); padding-top:24px; font-size:24px; color:var(--muted); }
+  .dark .foot { border-color:#3A3A3A; color:#A9A59B; }
+  .kicker { margin-top:120px; font-size:30px; font-weight:700; color:var(--accent); }
+  h1 { margin-top:28px; font-size:120px; line-height:1.1; font-weight:800; letter-spacing:-.05em; }
+  h2 { margin-top:28px; font-size:84px; line-height:1.16; font-weight:800; letter-spacing:-.04em; }
+  .lead { margin-top:40px; font-size:38px; line-height:1.5; color:var(--muted); letter-spacing:-.02em; }
+  .dark .lead { color:#C9C4B8; }
+  .num { font-weight:800; letter-spacing:-.06em; line-height:.9; }
+  .num small { font-size:.4em; letter-spacing:0; }
+  .accent { color:var(--accent); }
+  .row { display:flex; gap:40px; }
+  .stat { flex:1; border-top:2px solid var(--ink); padding-top:20px; }
+  .stat p { font-size:28px; color:var(--muted); margin-top:12px; }
+  .viz { position:absolute; left:64px; top:560px; width:952px; height:600px; border:0; } /* iframe은 left·right로 늘어나지 않는다 */
+  .big5 { position:absolute; right:56px; bottom:120px; font-size:620px; color:var(--accent); }
+  .swipe { font-weight:700; color:var(--ink); }
+  .dark .swipe { color:var(--bg); }
+  .q { font-size:240px; line-height:.7; color:var(--accent); font-weight:800; margin-top:110px; }
+  .pair { position:absolute; left:88px; right:88px; top:760px; display:flex; gap:32px; }
+  .pair div { flex:1; height:300px; padding:28px; font-size:30px; line-height:1.45; }
+  .pair .bad { border:2px dashed #B9B3A5; color:var(--muted); }
+  .pair .good { background:var(--ink); color:var(--bg); }
+  .pair b { display:block; font-size:24px; margin-bottom:16px; letter-spacing:.02em; }
+  .actions { margin-top:80px; }
+  .actions div { display:flex; align-items:baseline; gap:28px; padding:30px 0; border-top:2px solid #3A3A3A; font-size:44px; font-weight:700; }
+  .actions span { font-size:30px; color:#A9A59B; font-weight:600; width:80px; }
+  .actions .on { color:var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- 01 표지: 질문이나 숫자로 연다 -->
+<section class="card">
+  <div class="head"><span>카드뉴스 원칙 노트</span><span>01 / 07</span></div>
+  <div class="kicker">저장해 두고 볼 것</div>
+  <h1>끝까지<br>넘기는<br>카드뉴스의<br>원칙</h1>
+  <div class="num big5">5</div>
+  <div class="foot"><span>가상 예시 데이터로 설명합니다</span><span class="swipe">넘겨서 보기 →</span></div>
+</section>
+
+<!-- 02 원칙 1: 첫 장 -->
+<section class="card">
+  <div class="head"><span>원칙 1 · 첫 장</span><span>02 / 07</span></div>
+  <h2>첫 장은<br>질문이나 숫자로 연다</h2>
+  <div class="num accent" style="font-size:380px;margin-top:70px">74<small>%</small></div>
+  <p class="lead" style="margin-top:20px">숫자로 연 첫 장이 둘째 장으로 넘어간 비율</p>
+  <div class="row" style="margin-top:56px">
+    <div class="stat"><div class="num" style="font-size:96px">68<small>%</small></div><p>질문형 첫 장</p></div>
+    <div class="stat"><div class="num" style="font-size:96px;color:var(--muted)">49<small>%</small></div><p>제목형 첫 장</p></div>
+  </div>
+  <div class="foot"><span>가상 예시 데이터(지어낸 수치)</span><span>→</span></div>
+</section>
+
+<!-- 03 원칙 2: 한 장에 메시지 하나 -->
+<section class="card dark">
+  <div class="head"><span>원칙 2 · 한 장 한 메시지</span><span>03 / 07</span></div>
+  <div class="q">“</div>
+  <h2 style="margin-top:0;font-size:96px">한 장에는<br>메시지 <span class="accent">하나</span>.</h2>
+  <p class="lead">둘을 넣으면 독자는 둘 다 놓친다. 남는 메시지는 다음 장으로 넘긴다. 7장짜리 캐러셀이면 메시지도 일곱 개.</p>
+  <div class="foot"><span>카드뉴스 원칙 노트</span><span class="swipe">→</span></div>
+</section>
+
+<!-- 04 원칙 3: 숫자는 크게, 근거는 작게 -->
+<section class="card">
+  <div class="head"><span>원칙 3 · 숫자와 근거</span><span>04 / 07</span></div>
+  <h2>숫자는 크게,<br>근거는 작게</h2>
+  <div class="pair">
+    <div class="bad"><b>이렇게 말고</b>조사 결과 숫자형 첫 장을 쓴 경우 둘째 장 이동률이 74%로 질문형(68%)과 제목형(49%)보다 높게 나타났습니다.</div>
+    <div class="good"><b>이렇게</b><span class="num accent" style="font-size:150px;display:block;margin-top:10px">74<small>%</small></span>숫자형 첫 장 이동률</div>
+  </div>
+  <div class="foot"><span>가상 예시 데이터(지어낸 수치)</span><span>→</span></div>
+</section>
+
+<!-- 05 원칙 4: 강조색은 한 곳 — awesome-ai-viz 조각 bar-single-accent -->
+<section class="card">
+  <div class="head"><span>원칙 4 · 강조색 하나</span><span>05 / 07</span></div>
+  <h2>강조색은<br>한 장에 한 곳만</h2>
+  <p class="lead" style="margin-top:24px">카드 장수별 완독률. 칠한 곳은 15장 하나뿐이다.</p>
+  <iframe class="viz" data-piece="bar-single-accent" title="카드 장수별 완독률 막대"></iframe>
+  <div class="foot"><span>가상 예시 데이터(지어낸 수치)</span><span>→</span></div>
+</section>
+
+<!-- 06 원칙 5: 마지막 장엔 다음 행동 -->
+<section class="card">
+  <div class="head"><span>원칙 5 · 마지막 장</span><span>06 / 07</span></div>
+  <h2>마지막 장엔<br>다음 행동 <span class="accent">하나</span></h2>
+  <p class="lead">저장·공유·직접 해 보기 가운데 하나만 고르게 한다. 셋을 다 늘어놓으면 아무것도 하지 않는다. 행동은 동사 하나로 쓴다.</p>
+  <div class="num" style="position:absolute;left:88px;bottom:170px;font-size:300px;color:var(--hair)">1</div>
+  <div class="foot"><span>카드뉴스 원칙 노트</span><span>→</span></div>
+</section>
+
+<!-- 07 마무리: 다음 행동 하나 -->
+<section class="card dark">
+  <div class="head"><span>정리</span><span>07 / 07</span></div>
+  <h2>다음 카드뉴스,<br>첫 장부터<br>숫자로 바꿔 보세요</h2>
+  <div class="actions">
+    <div><span>01</span>첫 장은 숫자로</div>
+    <div><span>02</span>한 장에 메시지 하나</div>
+    <div class="on"><span>03</span>마지막 장엔 행동 하나</div>
+  </div>
+  <div class="foot"><span>저장해 두고 다음 작업 전에 보기</span><span class="swipe">↺ 처음으로</span></div>
+</section>
+
+<script>
+// awesome-ai-viz 조각을 iframe으로 끼운다: embed + bare + static, 데이터와 색 토큰은 #data=<JSON>
+(() => {
+  const css = getComputedStyle(document.documentElement);
+  const c = (n) => css.getPropertyValue(n).trim();
+  const tokens = { '--bg': c('--bg'), '--ink': c('--ink'), '--muted': c('--muted'), '--hair': c('--hair'),
+    '--accent': c('--accent'), '--mark-focus': c('--accent'), '--line-focus': c('--accent'), '--focus-style': 'solid',
+    '--on-focus': '#FFFFFF', '--on-focus-hi': '#FFFFFF', '--mark-fill': '#D8D3C6',
+    // 강조하지 않은 막대는 모두 같은 옅은 회색(조각 기본값은 순위별로 진한 회색부터 칠한다)
+    '--mark-s1': '#D8D3C6', '--mark-s2': '#D8D3C6', '--mark-s3': '#D8D3C6', '--on-s1': '#1A1A1A', '--on-s2': '#1A1A1A', '--on-s3': '#1A1A1A' };
+  const data = { unit: '%', focus: '15장', show: 'value', tokens,
+    rows: [{ label: '5장', value: 72 }, { label: '7장', value: 64 }, { label: '10장', value: 51 }, { label: '15장', value: 33 }] };
+  document.querySelectorAll('iframe[data-piece]').forEach((f) => {
+    f.src = '../../skills/awesome-ai-viz/pieces/' + f.dataset.piece + '/index.html?embed=1&bare=1&static=1&theme=fintech#data=' +
+      encodeURIComponent(JSON.stringify(data));
+  });
+})();
+</script>
+</body>
+</html>

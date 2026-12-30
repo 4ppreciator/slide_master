@@ -29,6 +29,11 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 sed -n "/^cat > \"\$TEMP_SCRIPT\" << 'EXPORT_SCRIPT'$/,/^EXPORT_SCRIPT$/p" "$SRC" | sed '1d;$d' > "$TMP/export-slides.mjs"
 [ -s "$TMP/export-slides.mjs" ] || { echo "Could not read the export code from $SRC" >&2; exit 1; }
+# The export code captures each slide ~0.5s after switching, mid-animation (faded text, empty bars).
+# Open the page with prefers-reduced-motion so decks (the skill requires reduced-motion support)
+# render their final state.
+sed -i "s/const page = await browser.newPage({/const page = await browser.newPage({ reducedMotion: 'reduce',/" "$TMP/export-slides.mjs"
+grep "reducedMotion: 'reduce'" "$TMP/export-slides.mjs" >/dev/null || echo "warning: could not enable reduced motion; slides may be captured mid-animation" >&2
 echo '{ "name": "slide-export", "private": true, "type": "module" }' > "$TMP/package.json"
 mkdir -p "$TMP/node_modules" && ln -s "$PW" "$TMP/node_modules/playwright"
 

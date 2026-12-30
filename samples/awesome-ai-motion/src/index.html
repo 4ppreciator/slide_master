@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>카드뉴스 표지 · highlight-sweep 4:5</title><meta name="viewport" content="width=1080">
+<link rel="stylesheet" href="../../lib/stage.css">
+<style>
+:root{--bg:#F4F1EA;--ink:#1A1A1A}
+body{background:#F4F1EA}
+.scene{left:0!important;right:0!important;top:0!important;bottom:0!important;background:#F4F1EA}
+.card{position:absolute;inset:0;padding:120px 96px;font-family:Pretendard,sans-serif;color:#1A1A1A}
+.kicker{font-size:34px;font-weight:600;color:#6B6B6B;letter-spacing:-.01em}
+.title{margin-top:56px;font-size:108px;font-weight:800;line-height:1.18;letter-spacing:-.04em;word-break:keep-all}
+.key{position:relative;display:inline-block;isolation:isolate}
+.mark{position:absolute;left:-10px;right:-10px;top:58%;height:44%;background:#F6C3B1;z-index:-1;transform-origin:0 50%}
+.five{position:absolute;right:96px;bottom:120px;font-size:300px;font-weight:800;line-height:.8;color:#E4572E;letter-spacing:-.06em}
+.foot{position:absolute;left:96px;bottom:128px;font-size:30px;color:#6B6B6B}
+</style></head>
+<body data-no="S01" data-ko="카드뉴스 표지" data-en="Card cover" data-meta="highlight-sweep · 1.35s" data-dur="3.4" data-size="1080x1350">
+<main class="scene"><div class="card">
+<div class="kicker">카드뉴스 만들기 · 원칙 노트</div>
+<div class="title">사람들이<br><span class="key"><span class="mark"></span>끝까지 넘기는</span><br>카드뉴스의<br>원칙</div>
+<div class="foot">넘겨서 보기 →</div>
+<div class="five">5</div>
+</div></main>
+<script src="../../lib/gsap.min.js"></script><script src="../../lib/stage.js"></script>
+<script>
+const tl = Motion.timeline();
+tl.fromTo('.title', {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:'power2.out'}, 0);
+tl.fromTo('.mark', {scaleX:0}, {scaleX:1, duration:1.35, ease:'power1.inOut'}, 0.55);
+tl.fromTo('.five', {opacity:0, y:40}, {opacity:1, y:0, duration:0.45, ease:'back.out(1.6)'}, 1.9);
+tl.fromTo('.foot', {opacity:0}, {opacity:1, duration:0.3}, 2.4);
+Motion.ready();
+</script></body></html>

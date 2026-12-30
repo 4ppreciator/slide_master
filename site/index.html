@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>슬라이드 스킬 테스트 샘플</title>
+<meta name="claude:search" content="슬라이드·카드뉴스·캐러셀 제작용 스킬 9개를 같은 원고로 직접 돌려 본 결과를 모은 샘플 갤러리입니다. 스킬마다 만든 PPTX·HTML 덱·카드 이미지·모션 클립 미리보기와 시행착오, 검사 결과, 실행 명령을 보여 줍니다. 막연한 요청을 어떤 스킬로 처리하는지 정리한 사용 지침 요약도 함께 있습니다. 포트폴리오, 테스트 리포트, 스킬 카탈로그와 비슷한 페이지입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#161616,#f1efea);--muted:light-dark(#5c5b57,#a9a69f);--line:light-dark(#e5e1d8,#2d2c2a);--soft:light-dark(#f4f1ea,#1c1b19);--acc:#e4572e;--acc-ink:light-dark(#c2401a,#ff7a52);--hero:#141414;--hero-ink:#f4f1ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:var(--hero-ink)}
+.hero .lede{margin-top:16px;max-width:62ch;font-size:18px;color:#c9c4b8}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px;border-top:1px solid #3a3a3a;padding-top:20px}
+.figs b{display:block;font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.figs span{font-size:14px;color:#a9a59b}
+.figs .hot b{color:var(--acc)}
+.strip{margin-top:36px}
+.strip-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.strip-head p{color:#c9c4b8;font-size:15px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rail>*{flex:0 0 auto;scroll-snap-align:start}
+.rail img{border-radius:6px;background:var(--soft)}
+.hero .rail img{height:clamp(300px,44vh,460px);width:auto;aspect-ratio:4/5}
+.nav{display:flex;gap:8px}
+button{font:inherit;cursor:pointer}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid #4a4a4a;background:transparent;color:inherit;font-size:20px}
+.nav button:hover{border-color:var(--acc);color:var(--acc)}
+button:focus-visible,a:focus-visible,.rail:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:28px;font-size:15px}
+.links a{color:#c9c4b8;text-decoration:none;border-bottom:1px solid #4a4a4a;padding-block:6px}
+.links a:hover{color:#fff;border-color:var(--acc)}
+.sec-lede{margin-top:12px;color:var(--muted);max-width:68ch}
+.inv{margin-top:28px;border-top:2px solid var(--ink)}
+.inv a{display:grid;grid-template-columns:120px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.inv a:hover h3{color:var(--acc-ink)}
+.inv img{width:120px;aspect-ratio:16/10;object-fit:cover;border-radius:4px;background:var(--soft)}
+.inv .role{color:var(--muted);font-size:15px}
+.inv .res{font-size:15px}
+.ok{display:inline-block;font-weight:700;color:var(--acc-ink);margin-right:6px}
+.skill{border-top:1px solid var(--line)}
+.skill-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.tag{font-size:15px;color:var(--muted);margin-bottom:8px}
+.skill h2{font-size:clamp(24px,2.8vw,34px)}
+.skill .when{margin-top:14px;font-size:17px}
+.meta{margin-top:16px;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.fixes{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.fixes li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fixes li span:first-child{color:var(--muted)}
+.fixes li span:last-child::before{content:"→ ";color:var(--acc-ink);font-weight:700}
+.fixes-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;font-size:14px;font-weight:700;padding-bottom:8px}
+.shots{margin-top:28px}
+.shots img{height:clamp(200px,30vw,340px);width:auto;border:1px solid var(--line)}
+.shots figure{margin:0}
+.shots figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.cmd{margin-top:20px;display:flex;align-items:stretch;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+.cmd code{flex:1;padding:12px 14px;overflow-x:auto;white-space:pre}
+.cmd button{border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink);padding:0 16px;min-width:72px;min-height:44px;font-size:14px}
+.cmd button:hover{color:var(--acc-ink)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.ba figure{margin:0}
+.ba img{width:100%;border:1px solid var(--line)}
+.ba figcaption{font-size:14px;margin-top:8px;color:var(--muted)}
+.ba .after figcaption b{color:var(--acc-ink)}
+.ask{background:var(--soft)}
+.req{margin-top:28px;display:grid;gap:0;border-top:2px solid var(--ink)}
+.req div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.req q{font-size:17px;font-weight:700;quotes:"“" "”"}
+.req .fmt{color:var(--muted)}
+.req-h{font-size:14px;font-weight:700}
+.req-h q{font-size:14px;quotes:none}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.cols h3{margin-bottom:10px}
+.cols ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:6px}
+.path{margin-top:28px;font-size:15px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:28px}
+.tools div{border-top:2px solid var(--ink);padding-top:12px}
+.tools p{font-size:15px;color:var(--muted);margin-top:6px}
+.notes{margin:24px 0 0;padding-left:18px;display:grid;gap:8px;max-width:80ch}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(max-width:860px){
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inv a{grid-template-columns:96px minmax(0,1fr)}
+ .inv img{width:96px}
+ .inv .role,.inv .res{grid-column:2}
+ .inv a{row-gap:4px}
+ .skill-top,.ba,.cols,.tools{grid-template-columns:minmax(0,1fr)}
+ .req div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .req-h{display:none!important}
+}
+@media(max-width:520px){.fixes li,.fixes-h{grid-template-columns:minmax(0,1fr);gap:2px}.fixes-h{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>설치한 스킬 9개, 모두 실제 샘플까지 만들어 봤어요</h1>
+    <p class="lede">같은 원고(“넘기게 만드는 카드뉴스, 5가지 원칙”)를 스킬마다 돌려서 PPTX, HTML 덱, 카드 이미지, 모션 클립을 뽑았습니다. 막힌 곳은 고쳐서 다시 만들었고, 그 과정은 사용 지침으로 정리했습니다.</p>
+    <div class="figs">
+      <div class="hot"><b>9/9</b><span>스킬 작동 확인</span></div>
+      <div><b>10</b><span>샘플 세트 (조합 캐러셀 포함)</span></div>
+      <div><b>34</b><span>시행착오를 고쳐서 다시 만듦</span></div>
+      <div><b>3</b><span>이 환경용으로 새로 만든 도구</span></div>
+    </div>
+
+    <div class="strip">
+      <div class="strip-head">
+        <div>
+          <h3>4:5 인스타 캐러셀 7장</h3>
+          <p>HTML 카드 + awesome-ai-viz 차트 조각 → <code>tools/cards-to-png.cjs</code>로 장마다 PNG</p>
+        </div>
+        <div class="nav"><button type="button" id="prev" aria-label="이전 카드">←</button><button type="button" id="next" aria-label="다음 카드">→</button></div>
+      </div>
+      <div class="rail" id="hero-rail" tabindex="0" aria-label="캐러셀 카드 7장, 좌우로 넘기기"></div>
+    </div>
+
+    <nav class="links" aria-label="페이지 안 이동">
+      <a href="#skills">스킬 9개와 결과</a>
+      <a href="#ask">이렇게 말하면 이렇게 만들어요</a>
+      <a href="#tools">새로 만든 도구</a>
+      <a href="#notes">알아 둘 점</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="skills">
+    <div class="wrap">
+      <h2>스킬 9개 모두 결과물이 나왔고, 검사기가 있는 스킬은 전부 통과했어요</h2>
+      <p class="sec-lede">이름을 누르면 그 스킬의 샘플, 시행착오, 실행 명령으로 갑니다. 숫자는 모두 지어낸 가상 예시 데이터입니다.</p>
+      <div class="inv" id="inv"></div>
+    </div>
+  </section>
+
+  <div id="skill-list"></div>
+
+  <section class="band ask" id="ask">
+    <div class="wrap">
+      <h2>“PPT 만들어 줘”만 말해도 형식·크기·스킬을 알아서 정해요</h2>
+      <p class="sec-lede">사용 지침 <code>.claude/skills/slide-studio/</code>의 일부입니다. 제작 요청이 오면 이 지침을 먼저 읽고, 빠진 정보는 아래 기본값으로 채운 뒤 가정을 한두 줄로 밝히고 바로 만듭니다.</p>
+      <div class="req" id="req"></div>
+
+      <div class="cols">
+        <div>
+          <h3>말하지 않은 것의 기본값</h3>
+          <ul>
+            <li>한국어, 글꼴 Pretendard (편집용 PPTX는 Arial + 맑은 고딕)</li>
+            <li>캐러셀·카드뉴스 6~8장, 발표자료 8~12장</li>
+            <li>표지는 질문이나 숫자, 한 장에 메시지 하나, 마지막 장에 행동 하나</li>
+            <li>강조색은 한 장에 한 곳</li>
+            <li>디자인 지시가 없으면 design-pick 팩 하나를 골라 명세대로</li>
+          </ul>
+        </div>
+        <div>
+          <h3>질문은 최대 한 번</h3>
+          <ul>
+            <li>형식이 정말 갈릴 때만 묻습니다: “발표용 PPT와 인스타 카드뉴스 중 어느 쪽인가요?”</li>
+            <li>주제도 자료도 없으면 주제를 묻습니다.</li>
+            <li>시안 3개를 먼저 보여 주는 스킬도 “알아서”라고 하면 하나를 골라 바로 만듭니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>넘기기 전에 하는 일</h3>
+          <ul>
+            <li>스킬 검사기 실행 (kami READY, guizang 두 검사기, huashu polish)</li>
+            <li>렌더한 이미지를 장마다 직접 확인: 숫자, 겹침, 잘림, 음절 중간 줄바꿈</li>
+            <li>가상 숫자를 썼으면 결과물에 “가상 예시 데이터”라고 적기</li>
+          </ul>
+        </div>
+      </div>
+      <p class="path">지침 파일: <code>SKILL.md</code>(형식 판단·엔진 선택·순서) · <code>references/routing.md</code>(스킬별 명령) · <code>references/pitfalls.md</code>(함정 모음) · <code>references/request-examples.md</code>(요청 예시)</p>
+    </div>
+  </section>
+
+  <section class="band" id="tools">
+    <div class="wrap">
+      <h2>스킬 원본은 그대로 두고, 새 도구 3개와 고친 래퍼 1개로 막힌 곳을 풀었어요</h2>
+      <div class="tools">
+        <div><h3><code>tools/cards-to-png.cjs</code></h3><p>한 HTML에 쌓은 카드를 장마다 PNG로 저장. 화면에 보일 때 그리는 차트 조각도 나오도록 장마다 스크롤한 뒤 찍습니다.</p></div>
+        <div><h3><code>tools/pack-fonts.py</code></h3><p>design-pick 팩 글꼴을 Google Fonts에서 받아 설치하고 “글꼴 Bold” 이름을 굵은 글꼴로 잇습니다.</p></div>
+        <div><h3><code>tools/frontend-slides-pdf.sh</code></h3><p>이번에 고친 기존 래퍼. frontend-slides PDF 내보내기를 이 환경의 Playwright로 돌리고, 애니메이션 중간이 찍히지 않게 동작 줄이기 모드로 엽니다.</p></div>
+        <div><h3><code>tools/shot.cjs</code></h3><p>HTML·SVG 스크린샷. 덱은 → 키로 넘기며 장마다 찍고, 실패한 글꼴·CDN 요청을 출력합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ask" id="notes">
+    <div class="wrap">
+      <h2>알아 둘 점</h2>
+      <ul class="notes">
+        <li><b>Presenton은 외부 서버로 내용을 보냅니다.</b> 그래서 이름으로 요청하거나 전송에 동의할 때만 씁니다. 링크는 24시간 뒤 만료돼서 결과 파일은 저장소에 받아 둡니다. 이번 테스트에는 지어낸 원고만 보냈고 이미지는 올리지 않았습니다.</li>
+        <li><b>미리보기 차이:</b> 이 환경의 LibreOffice는 한글과 숫자·문장부호 사이를 띄워 그립니다(“1 장”). PowerPoint에서는 붙어 나옵니다.</li>
+        <li><b>huashu-design 이미지 생성</b>은 OpenAI나 火山引擎 키가 있어야 해서 이번에는 건너뛰었습니다. PPTX·차트는 키 없이 됩니다.</li>
+        <li><b>kami의 TsangerJinKai 글꼴</b>은 상업적으로 쓰려면 라이선스가 필요합니다. 한국어 카드는 본명조·Pretendard로 충분합니다.</li>
+        <li><b>Presenton 표지에 남은 결함:</b> 부제 끝 “원칙.”이 음절 중간에서 끊겼습니다. 원인(한국어 줄바꿈 규칙 누락)은 지침에 적어 두었습니다.</li>
+        <li>샘플 원본: 저장소 <code>samples/</code>, 공통 원고 <code>samples/brief.md</code>, 전체 기록 <code>samples/test-log.md</code>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band"><div class="wrap">모든 차트와 숫자는 테스트용으로 지어낸 가상 예시 데이터입니다. 2026년 12월 30일 테스트.</div></footer>
+
+<script>
+{
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
+
+const carousel = ['표지', '원칙 1 첫 장', '원칙 2 한 장 한 메시지', '원칙 3 숫자와 근거', '원칙 4 강조색 하나(차트 조각)', '원칙 5 마지막 장', '정리'];
+
+const skills = [
+  { id: 'design-pick', name: 'design-pick', role: '디자인 팩 122개 중 하나를 골라 그 명세대로', out: '편집 가능한 PPTX 4장 + PDF', check: 'LibreOffice 렌더 3라운드 확인, 명세 10절 점검',
+    title: '템플릿 원형을 살린 편집 가능한 PPTX가 나왔어요',
+    when: '“PPT 만들어 줘”처럼 형식만 있고 디자인 지시가 없을 때의 기본 엔진입니다.',
+    how: '<code>ppt-editorial-magazine</code> 팩의 template.pptx에서 원형 4장(표지·큰 숫자·풀쿼트·막대)을 남기고 python-pptx로 글자와 차트 데이터만 바꿨습니다.',
+    imgs: range(4).map((i) => [`design-pick/slide-${i}.webp`, ['표지', '큰 숫자 74%', '색면 풀쿼트', '완독률 막대(원생 차트)'][i - 1]]),
+    fixes: [['팩 글꼴이 없어 대체 글꼴로 그려짐', 'tools/pack-fonts.py를 만들어 설치'], ['“Noto Serif KR Bold”가 굵게 안 나옴', 'fontconfig에 Bold 이름 별칭'], ['머리글에 템플릿 가상 브랜드(OROT)가 남음', '레이아웃 글자까지 교체'], ['제목 둘째 줄이 부제와 겹침', '숨은 줄바꿈을 찾아 중복 제거'], ['인용문이 3줄로 넘쳐 출처와 겹침', '원문 길이 안으로 줄임'], ['값축이 0~230에 고정돼 막대가 낮음', '축 최대값을 80으로']],
+    cmd: 'python3 tools/pack-fonts.py ppt-editorial-magazine' },
+  { id: 'frontend-slides', name: 'frontend-slides', role: '애니메이션이 들어간 단일 HTML 덱', out: 'HTML 덱 5장 + PDF', check: 'PDF 5쪽, 장별 스크린샷 확인',
+    title: '링크로 보내는 애니메이션 덱, PDF까지 깔끔하게',
+    when: '브라우저로 발표하거나 링크로 공유할 덱, 움직임이 필요한 발표에 씁니다.',
+    how: '굵은 템플릿 <code>neo-grid-bold</code>의 design.md만 읽고 5장을 만들었습니다. 화살표·스와이프·휠로 넘기고 E 키로 바로 고칠 수 있습니다.',
+    imgs: range(5).map((i) => [`frontend-slides/slide-${i}.webp`, ['표지', '74% 숫자 장', '원칙 02~04', '분량 막대', '원칙 05 마무리'][i - 1]]),
+    fixes: [['PDF에 애니메이션 중간(빈 막대, 흐린 글자)이 찍힘', '래퍼가 동작 줄이기 모드로 촬영'], ['내보내기 코드가 부르는 goToSlide가 덱에 없음', '덱에서 window.presentation을 열어 둠'], ['Space Grotesk에 한글이 없음', '글꼴 목록 뒤에 Pretendard']],
+    cmd: 'tools/frontend-slides-pdf.sh deck.html deck.pdf' },
+  { id: 'guizang-ppt', name: 'guizang-ppt', role: '잡지풍·스위스풍 가로 넘김 HTML 덱', out: 'HTML 덱 4장 (발표자 모드)', check: 'validate-swiss-deck 통과, 발표자 모드 오류 0',
+    title: '발표자 화면까지 갖춘 스위스풍 덱, 검사기 두 개 통과',
+    when: '강연처럼 발표자 노트와 관객 화면 동기화가 필요하거나, 잡지·스위스 타이포 느낌을 원할 때 씁니다.',
+    how: '스위스 템플릿에 <code>safety-orange</code> 테마, 판형 S09(문장)·S06(막대 타워)을 썼습니다. 하단 안내줄을 한국어로 바꿨습니다.',
+    imgs: range(4).map((i) => [`guizang-ppt/slide-${i}.webp`, ['ASCII 표지', '문장 장(S09)', '완독률 타워(S06)', '마무리'][i - 1]]),
+    fixes: [['문서의 애니메이션 이름(tower-grow)이 템플릿에 없음', '템플릿 기준 measure-up으로'], ['값 3개짜리 데이터에 맞는 판형이 없음', '문장 장(S09)으로 바꿈'], ['하단 단축키 안내가 중국어', '빌드에서 한국어로 교체'], ['오른쪽 아래 라벨이 안내줄과 겹침', '라벨을 뺌'], ['한글이 중국어 글꼴로 그려짐', 'Pretendard를 앞에']],
+    cmd: 'node skills/guizang-ppt/scripts/validate-swiss-deck.mjs index.html' },
+  { id: 'huashu-design', name: 'huashu-design', role: '원생 차트가 들어간 편집 가능한 PPTX', out: 'PPTX 3장 + PDF', check: 'polish.py 2라운드, 예비 PDF 확인',
+    title: '막대를 오른쪽 클릭해 데이터를 고치는 원생 차트 PPTX',
+    when: '데이터·차트 중심 보고서, 회사 PPT 템플릿 위에 만들어야 할 때 씁니다.',
+    how: '<code>assets/pptx_kit.py</code>를 복사해 build.py로 짰습니다. 막대는 PowerPoint 원생 차트라 데이터를 바로 편집할 수 있습니다.',
+    imgs: range(3).map((i) => [`huashu-design/slide-${i}.webp`, ['표지', '74% 큰 숫자', '원생 막대 차트'][i - 1]]),
+    fixes: [['편집 가능한 PPTX 기본 경로가 바뀌어 있음(HTML → 키트)', 'pptx_kit.py 경로로 전환'], ['큰 숫자 아래 설명줄이 겹침, 각주 11pt', '0.55in 내리고 각주 12pt'], ['모든 글자가 중국어(zh-CN)로 표시', '저장 전에 ko-KR로 교체']],
+    cmd: 'python3 skills/huashu-design/scripts/polish.py shot cards-native.pptx' },
+  { id: 'kami', name: 'kami', role: '책처럼 정갈한 조판, HTML → PDF', out: '3:4 세로 카드 5장 PDF', check: '--deliver READY (오류 0, 경고 0)',
+    title: '조판 검사기 READY, 글 많은 세로 카드에 강해요',
+    when: '글이 많은 3:4 세로 카드, 샤오홍슈풍, 인쇄·배포용 PDF 슬라이드에 씁니다.',
+    how: '<code>social-cards-ko.html</code>을 채웠고, 표지 사진 칸에 아이소메트릭 도해, 스크린샷 칸에 차트 조각을 넣었습니다.',
+    imgs: range(5).map((i) => [`kami/card-${i}.webp`, ['표지', '첫 장 원칙', '세 가지 규칙', '차트 카드', '다음 행동'][i - 1]]),
+    fixes: [['CSS 주석 속 “<body>”에서 잘려 스타일이 깨짐', '줄 단위로 잘라 복사'], ['표지 제목 3줄이 사진 칸을 침범', '제목을 2줄로'], ['글꼴 상대 경로가 깨짐', '스킬 assets/fonts로 연결']],
+    cmd: 'python3 skills/kami/skills/kami/scripts/build.py --deliver cards.html' },
+  { id: 'presenton', name: 'presenton', role: '원격 서버에서 PPTX·PDF·PNG 생성', out: 'PPTX·PDF·PNG 3장', check: '검사 오류 0, 세 형식 내보내기 성공',
+    title: '세 형식 모두 내보냈지만, 외부 전송이라 지정할 때만 써요',
+    when: '사용자가 Presenton을 이름으로 요청했거나 외부 서버 전송에 동의했을 때만 씁니다.',
+    how: 'Tailwind HTML 3장을 검사 → 형식마다 내보내기 → 미리보기 순서로 돌렸습니다. 글자는 텍스트 상자, 막대는 도형으로 들어옵니다.',
+    imgs: range(3).map((i) => [`presenton/slide-${i}.webp`, ['표지', '74% 숫자 장', '완독률 막대(도형)'][i - 1]]),
+    fixes: [['Pretendard(jsDelivr)를 글꼴로 인정하지 않음', 'Google Fonts의 Noto Sans KR로'], ['래퍼 너비 클래스 누락 오류', '래퍼에도 w-[1280px]'], ['이미지 맞춤 방식 경고', 'object-contain 추가'], ['부제 “원칙.”이 음절 중간에서 끊김(남음)', '다음부터 break-keep을 지침에']],
+    cmd: 'validate_presentation_html → export_html_presentation(pptx·pdf·png) → create_presentation_preview' },
+  { id: 'awesome-ai-viz', name: 'awesome-ai-viz', role: 'HTML 덱·카드에 끼우는 차트 조각', out: '16:9 차트 장 + 카드 안 조각', check: '렌더 후 숫자 직접 확인',
+    title: '차트는 렌더해서 숫자를 읽어야 해요: 고치기 전과 후',
+    when: 'HTML 덱이나 카드에 차트·도해를 넣을 때 씁니다. PPTX라면 원생 차트를 씁니다.',
+    how: '조합 <code>one-number-proof</code>를 복사해 데이터만 바꿨습니다. 아래 왼쪽이 첫 렌더, 오른쪽이 고친 결과입니다.',
+    ba: ['awesome-ai-viz/try1.webp', 'awesome-ai-viz/slide.webp'],
+    fixes: [['독립 비율 3개가 “전체 191% 가운데 39%”로 표시', '문서에 없는 옵션 "show": "value"'], ['비율 차이가 “−18%”로 표시', 'deltaText로 “%p 하락”'], ['강조 안 한 막대가 진한 회색부터 칠해짐(캐러셀)', '같은 옅은 회색으로 통일']],
+    cmd: 'cd skills/awesome-ai-viz && node scripts/find.mjs --type 막대' },
+  { id: 'awesome-ai-motion', name: 'awesome-ai-motion', role: '모션 효과 637개, MP4·GIF 클립 렌더', out: '4:5 표지 클립 3.4초', check: '1080×1350, 102프레임 렌더 확인',
+    title: '캐러셀 표지가 움직이는 4:5 클립',
+    when: '움직이는 표지, 릴스·숏폼, 발표 영상 속 장면 효과가 필요할 때 씁니다.',
+    how: '<code>highlight-sweep</code> 효과를 복사해 4:5 표지로 다시 짰습니다. “끝까지 넘기는”에 형광펜이 지나갑니다.',
+    video: ['awesome-ai-motion/clip.mp4', 'awesome-ai-motion/poster.webp'],
+    fixes: [['렌더러에 화면 크기 옵션이 없음', 'HTML의 data-size="1080x1350"'], ['--text의 \\n이 글자로 찍힘', "bash에서 $'첫 줄\\n둘째 줄'"], ['--embed여도 효과 설명 줄이 남음', '복사본에서 지움']],
+    cmd: "cd skills/awesome-ai-motion && node scripts/render.mjs /작업폴더/index.html --embed --out /작업폴더/out" },
+  { id: 'isometric', name: 'isometric-technical-drawing', role: '좌표로 계산하는 아이소메트릭 SVG 도해', out: '캐러셀 7장 도해 SVG + PNG', check: '양 끝 상태(1·2·7장) 렌더 확인',
+    title: '“지금 보는 장”을 들어 올린 캐러셀 도해',
+    when: '장비·시스템 구조도, 개념을 입체 도해로 보여 줄 때 씁니다. 색은 덱 팔레트를 그대로 씁니다.',
+    how: '계산 모듈 <code>isometric.js</code>로 7장 카드를 판 위에 눕히고, 설명 중인 장만 강조색으로 들어 올렸습니다.',
+    imgs: [['isometric/carousel.webp', '7장 캐러셀 아이소메트릭 도해']],
+    fixes: [['강조 장이 7장일 때 라벨 두 개가 겹침', '양 끝 상태를 렌더해 찾고 라벨 생략 규칙'], ['스킬 문서의 chrome 명령이 이 환경에 없음', 'tools/shot.cjs로 촬영']],
+    cmd: 'node tools/shot.cjs carousel.svg carousel.png --w 1200 --h 830' }
+];
+
+const reqs = [
+  ['이 글 카드뉴스로 만들어 줘', '4:5 1080×1350, 6~8장 PNG', 'HTML 카드 + design-pick 웹 팩 + awesome-ai-viz → cards-to-png'],
+  ['인스타에 올릴 거 하나', '4:5 캐러셀, 원고부터 작성', '위와 같음'],
+  ['글 많은 세로 카드, 책처럼', '3:4 1242×1660 PDF', 'kami social-cards-ko'],
+  ['PPT 만들어 줘', '편집 가능한 PPTX 16:9 + PDF', 'design-pick PPT 팩 (모드 A)'],
+  ['회사 템플릿에 맞춰서', '사용자 템플릿 위 PPTX', 'huashu pptx_kit (template=)'],
+  ['링크로 보낼 애니메이션 발표', '단일 HTML 16:9 + PDF', 'frontend-slides'],
+  ['강연용, 발표자 화면도', '가로 넘김 HTML + 노트', 'guizang-ppt'],
+  ['표지가 움직이게, 릴스용', 'MP4 + GIF (4:5·9:16)', 'awesome-ai-motion'],
+  ['이 숫자 비교 보기 좋게', '차트 조각 또는 원생 차트', 'awesome-ai-viz / PPTX 차트'],
+  ['장비 구조 그림', 'SVG + PNG 도해', 'isometric-technical-drawing'],
+  ['Presenton으로 만들어 줘', 'PPTX·PDF·PNG', 'presenton (외부 전송 안내 후)']
+];
+
+const pic = (src, alt, extra = '') => `<img src="img/${esc(src)}" alt="${esc(alt)}" decoding="async"${extra}>`;
+
+document.getElementById('hero-rail').innerHTML = carousel.map((alt, i) =>
+  `<img src="img/carousel/card-${i + 1}.webp" alt="캐러셀 ${i + 1}장: ${esc(alt)}" width="864" height="1080">`).join('');
+
+document.getElementById('inv').innerHTML = skills.map((s) => {
+  const thumb = s.imgs ? s.imgs[0][0] : s.ba ? s.ba[1] : s.video[1];
+  return `<a href="#${s.id}">${pic(thumb, '')}<h3>${esc(s.name)}</h3><span class="role">${esc(s.role)}</span>` +
+    `<span class="res"><span class="ok">통과</span>${esc(s.out)} · ${esc(s.check)}</span></a>`;
+}).join('');
+
+const media = (s) => {
+  if (s.ba) return `<div class="ba"><figure>${pic(s.ba[0], '고치기 전 차트: 전체 191% 가운데 39%로 잘못 표시')}<figcaption>고치기 전: 막대가 “전체 191% 가운데 39%”, 꺾은선이 “−18%”</figcaption></figure>` +
+    `<figure class="after">${pic(s.ba[1], '고친 뒤 차트: 74%와 18%p 하락')}<figcaption><b>고친 뒤:</b> 값 그대로 74%, 차이는 “18%p 하락”</figcaption></figure></div>`;
+  if (s.video) return `<div class="shots rail" tabindex="0" aria-label="${esc(s.name)} 결과물"><figure><video class="mv" src="img/${s.video[0]}" poster="img/${s.video[1]}" muted loop playsinline preload="metadata" style="height:clamp(260px,36vw,420px);width:auto;aspect-ratio:4/5" aria-label="4:5 표지 모션 클립"></video><figcaption>3.4초 클립 (MP4·GIF·포스터로 나옴)</figcaption></figure><figure>${pic(s.video[1], '모션 클립 마지막 장면 포스터', ' style="height:clamp(260px,36vw,420px)"')}<figcaption>마지막 장면 포스터</figcaption></figure></div>`;
+  return `<div class="shots rail" tabindex="0" aria-label="${esc(s.name)} 결과물, 좌우로 넘기기">${s.imgs.map(([src, alt]) => `<figure>${pic(src, alt)}<figcaption>${esc(alt)}</figcaption></figure>`).join('')}</div>`;
+};
+
+document.getElementById('skill-list').innerHTML = skills.map((s) => `
+  <section class="band skill" id="${s.id}"><div class="wrap">
+    <div class="skill-top">
+      <div>
+        <p class="tag">${esc(s.name)}</p>
+        <h2>${esc(s.title)}</h2>
+        <p class="when">${esc(s.when)}</p>
+        <div class="meta"><span>${s.how}</span><span><b>결과물</b> ${esc(s.out)}</span><span><b>검사</b> ${esc(s.check)}</span></div>
+        <div class="cmd"><code>${esc(s.cmd)}</code><button type="button" data-copy="${esc(s.cmd)}">복사</button></div>
+      </div>
+      <div>
+        <div class="fixes-h"><span>막힌 곳</span><span>이렇게 고침</span></div>
+        <ul class="fixes">${s.fixes.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>
+      </div>
+    </div>
+    ${media(s)}
+  </div></section>`).join('');
+
+document.getElementById('req').innerHTML = `<div class="req-h"><q>이렇게 말하면</q><span>결과물·크기</span><span>쓰는 스킬</span></div>` +
+  reqs.map(([q, f, k]) => `<div><q>${esc(q)}</q><span class="fmt">${esc(f)}</span><span>${esc(k)}</span></div>`).join('');
+
+const rail = document.getElementById('hero-rail');
+const step = (d) => {
+  const card = rail.querySelector('img');
+  const w = card ? card.getBoundingClientRect().width + 16 : 300;
+  rail.scrollBy({ left: d * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+rail.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+});
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-copy]');
+  if (!b) return;
+  const done = (t) => { b.textContent = t; setTimeout(() => { b.textContent = '복사'; }, 1500); };
+  try { navigator.clipboard.writeText(b.dataset.copy).then(() => done('복사됨'), () => done('실패')); } catch (err) { done('실패'); }
+});
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids = document.querySelectorAll('video.mv');
+if (!still && 'IntersectionObserver' in window) {
+  const vio = new IntersectionObserver((list) => list.forEach((en) => { if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause(); }), { threshold: 0.3 });
+  vids.forEach((v) => vio.observe(v));
+} else {
+  vids.forEach((v) => { v.controls = true; });
+}
+}
+</script>
+</body>
+</html>

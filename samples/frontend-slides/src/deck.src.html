@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>끝까지 넘기는 카드뉴스 — 5가지 원칙</title>
+<!-- Fonts: Space Grotesk·JetBrains Mono(Google Fonts) + 한글 Pretendard(jsDelivr) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ===========================================
+   THEME — neo-grid-bold 레시피(paper·ink·lemon 한 가지 강조)
+   =========================================== */
+:root{
+  --paper:#F5F4EF; --bg:#ECECE8; --ink:#0A0A0A; --lemon:#E6FF3D; --muted:#8A8A85;
+  --stage-bg:#1A1A1A; --slide-bg:var(--bg);
+  --display:'Space Grotesk','Pretendard',sans-serif;
+  --mono:'JetBrains Mono','Pretendard',monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === VIEWPORT BASE (viewport-base.css 전체) === */
+/*__VIEWPORT_BASE__*/
+
+/* === FRAME: 12 × 8 grid, inset 40px === */
+.frame{position:absolute;inset:40px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);gap:12px}
+.card{background:var(--paper);position:relative;overflow:hidden;padding:28px 32px;color:var(--ink)}
+.card.ink{background:var(--ink);color:var(--paper)}
+.card.lemon{background:var(--lemon);color:var(--ink)}
+.label{font-family:var(--mono);font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.label-lg{font-family:var(--mono);font-size:24px;letter-spacing:.08em;text-transform:uppercase}
+.display{font-family:var(--display);font-weight:800;font-size:132px;line-height:1.0;letter-spacing:-.03em;word-break:keep-all}
+.title{font-family:var(--display);font-weight:800;font-size:84px;line-height:1.05;letter-spacing:-.025em;word-break:keep-all}
+.sub{font-family:var(--display);font-weight:700;font-size:44px;line-height:1.12;letter-spacing:-.015em;word-break:keep-all}
+.body{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.45;word-break:keep-all}
+.body-sm{font-family:var(--display);font-size:22px;line-height:1.45;word-break:keep-all}
+.stat{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.04em;line-height:.85}
+mark{background:var(--lemon);color:var(--ink);padding:0 6px}
+.ink mark{color:var(--ink)}
+.pagenum{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);padding:14px 22px;font-family:var(--mono);font-size:24px;letter-spacing:.04em;z-index:3}
+.pagenum.invert{background:var(--ink);color:var(--paper)}
+.corner{position:absolute;top:22px;right:22px;width:36px;height:36px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.corner i{background:currentColor}.corner i:nth-child(2){background:transparent}
+.blockmark{width:96px;height:96px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.blockmark i{background:var(--ink)}.blockmark i:nth-child(2),.blockmark i:nth-child(3){background:var(--lemon)}
+.qr{width:120px;height:120px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.qr i{background:var(--ink)}.qr i.l{background:var(--lemon)}.qr i.o{background:transparent}
+.bottom{position:absolute;left:32px;right:32px;bottom:28px}
+.arrow{width:64px;height:64px}
+
+/* === ANIMATION: active 장에서 칸이 차례로 들어온다 === */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:none}
+.slide.visible .reveal:nth-child(2){transition-delay:.08s}.slide.visible .reveal:nth-child(3){transition-delay:.16s}
+.slide.visible .reveal:nth-child(4){transition-delay:.24s}.slide.visible .reveal:nth-child(5){transition-delay:.32s}
+.slide.visible .reveal:nth-child(6){transition-delay:.40s}.slide.visible .reveal:nth-child(7){transition-delay:.48s}
+.bar{position:absolute;left:32px;right:32px;bottom:92px;background:var(--ink);transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease) .3s}
+.lemon .bar{background:var(--ink)}
+.slide.visible .bar{transform:scaleY(1)}
+@media (prefers-reduced-motion: reduce){.reveal,.bar{transition:none!important;opacity:1!important;transform:none!important}}
+
+/* === EDIT MODE (E 키) === */
+.edit-on [data-edit]{outline:2px dashed var(--lemon);outline-offset:4px}
+.edit-badge{position:fixed;right:16px;bottom:16px;z-index:9;font:14px var(--mono);background:var(--lemon);color:var(--ink);padding:6px 10px;display:none}
+.edit-on .edit-badge{display:block}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- === 01 COVER === -->
+<section class="slide active">
+  <div class="frame">
+    <div class="card ink reveal" style="grid-column:1/span 8;grid-row:1/span 6">
+      <div class="label" style="color:var(--muted)">CARD NEWS NOTE · 2026 · 가상 예시 데이터</div>
+      <h1 class="display" data-edit style="margin-top:120px">끝까지 넘기는<br><mark>카드뉴스</mark>의<br>5가지 원칙</h1>
+      <span class="corner" style="color:var(--paper)"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="card lemon reveal" style="grid-column:9/span 4;grid-row:1/span 4">
+      <div class="label">PRINCIPLES</div>
+      <div class="stat" style="font-size:320px;margin-top:20px">5</div>
+    </div>
+    <div class="card reveal" style="grid-column:9/span 4;grid-row:5/span 4">
+      <div class="label">FOR</div>
+      <p class="body" data-edit style="margin-top:18px">카드뉴스를 만드는 마케터·에디터. 첫 장, 분량, 강조색, 마지막 장을 다룬다.</p>
+      <div class="bottom" style="display:flex;justify-content:flex-end"><div class="qr">
+        <i></i><i class="l"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="l"></i><i></i><i class="l"></i><i></i><i class="o"></i><i class="l"></i><i></i><i></i><i class="l"></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="l"></i><i></i><i class="l"></i><i></i>
+      </div></div>
+    </div>
+    <div class="card reveal" style="grid-column:1/span 8;grid-row:7/span 2;display:flex;align-items:center;justify-content:space-between">
+      <div class="blockmark"><i></i><i></i><i></i><i></i></div>
+      <p class="sub" data-edit style="font-size:36px">첫 장에서 멈추게 하고, 마지막 장에서 움직이게 한다.</p>
+    </div>
+  </div>
+  <div class="pagenum">01 / 05</div>
+</section>
+
+<!-- === 02 STAT: 첫 장 === -->
+<section class="slide">
+  <div class="frame">
+    <div class="card reveal" style="grid-column:1/span 5;grid-row:1/span 8">
+      <div class="label">PRINCIPLE 01 · 첫 장</div>
+      <h2 class="title" data-edit style="margin-top:56px">첫 장은<br>질문이나<br><mark>숫자</mark>로<br>연다</h2>
+      <p class="body bottom" data-edit style="bottom:92px">제목만 있는 첫 장은 절반이 넘기지 않았다. 숫자가 손가락을 가장 오래 붙잡았다.</p>
+    </div>
+    <div class="card lemon reveal" style="grid-column:6/span 7;grid-row:1/span 5">
+      <div class="label">숫자형 첫 장 → 2장 이동률</div>
+      <div class="stat" style="font-size:300px;margin-top:40px">74<span style="font-size:120px">%</span></div>
+      <svg class="arrow" style="position:absolute;right:32px;top:28px" viewBox="0 0 64 64"><path d="M8 32h44M36 16l16 16-16 16" stroke="#0A0A0A" stroke-width="6" fill="none"/></svg>
+    </div>
+    <div class="card ink reveal" style="grid-column:6/span 4;grid-row:6/span 3">
+      <div class="label" style="color:var(--muted)">질문형</div>
+      <div class="stat" style="font-size:140px;margin-top:18px">68<span style="font-size:56px">%</span></div>
+    </div>
+    <div class="card reveal" style="grid-column:10/span 3;grid-row:6/span 3">
+      <div class="label">제목형</div>
+      <div class="stat" style="font-size:140px;margin-top:18px;color:var(--muted)">49<span style="font-size:56px">%</span></div>
+    </div>
+  </div>
+  <div class="pagenum invert">02 / 05</div>
+</section>
+
+<!-- === 03 PRINCIPLES 02–04 === -->
+<section class="slide">
+  <div class="frame">
+    <div class="card ink reveal" style="grid-column:1/span 4;grid-row:1/span 8">
+      <div class="label" style="color:var(--muted)">PRINCIPLES 02—04</div>
+      <h2 class="title" data-edit style="margin-top:56px">장마다<br>하나만<br><mark>남긴다</mark></h2>
+      <span class="corner" style="color:var(--paper)"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="card reveal" style="grid-column:5/span 8;grid-row:1/span 3;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center">
+      <div class="stat" style="font-size:180px">02</div>
+      <div><h3 class="sub" data-edit>한 장에 메시지 하나</h3><p class="body-sm" data-edit style="margin-top:12px">두 개를 넣으면 독자는 아무것도 가져가지 않는다. 남는 말은 다음 장으로 보낸다.</p></div>
+    </div>
+    <div class="card reveal" style="grid-column:5/span 8;grid-row:4/span 3;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center">
+      <div class="stat" style="font-size:180px">03</div>
+      <div><h3 class="sub" data-edit>숫자는 크게, 근거는 작게</h3><p class="body-sm" data-edit style="margin-top:12px">한 장의 주인공은 숫자 하나. 출처와 조건은 아래 한 줄로 내린다.</p></div>
+    </div>
+    <div class="card lemon reveal" style="grid-column:5/span 8;grid-row:7/span 2;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center">
+      <div class="stat" style="font-size:120px">04</div>
+      <div><h3 class="sub" data-edit style="font-size:40px">강조색은 한 장에 한 곳만</h3></div>
+    </div>
+  </div>
+  <div class="pagenum">03 / 05</div>
+</section>
+
+<!-- === 04 BARS: 분량 === -->
+<section class="slide">
+  <div class="frame">
+    <div class="card reveal" style="grid-column:1/span 4;grid-row:1/span 8">
+      <div class="label">DATA · 분량</div>
+      <h2 class="title" data-edit style="margin-top:56px;font-size:76px">10장을<br>넘기면<br>완독률이<br><mark>급감</mark>한다</h2>
+      <p class="body-sm bottom" data-edit style="bottom:92px">카드 장수별로 마지막 장까지 넘긴 비율. 가상 예시 데이터(지어낸 수치).</p>
+    </div>
+    <div class="card reveal" style="grid-column:5/span 2;grid-row:1/span 8"><div class="label">5장</div><div class="stat" style="font-size:72px;margin-top:10px">72</div><div class="bar" style="height:calc(72% * 0.78)"></div></div>
+    <div class="card reveal" style="grid-column:7/span 2;grid-row:1/span 8"><div class="label">7장</div><div class="stat" style="font-size:72px;margin-top:10px">64</div><div class="bar" style="height:calc(64% * 0.78)"></div></div>
+    <div class="card reveal" style="grid-column:9/span 2;grid-row:1/span 8"><div class="label">10장</div><div class="stat" style="font-size:72px;margin-top:10px">51</div><div class="bar" style="height:calc(51% * 0.78)"></div></div>
+    <div class="card lemon reveal" style="grid-column:11/span 2;grid-row:1/span 8"><div class="label">15장</div><div class="stat" style="font-size:72px;margin-top:10px">33</div><div class="bar" style="height:calc(33% * 0.78)"></div></div>
+  </div>
+  <div class="pagenum invert">04 / 05</div>
+</section>
+
+<!-- === 05 CLOSING: 다음 행동 === -->
+<section class="slide">
+  <div class="frame">
+    <div class="card lemon reveal" style="grid-column:1/span 12;grid-row:1/span 5">
+      <div class="label">PRINCIPLE 05 · 마지막 장</div>
+      <h2 class="display" data-edit style="margin-top:64px;font-size:120px">마지막 장엔<br>다음 행동 하나</h2>
+      <span class="corner"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="card ink reveal" style="grid-column:1/span 4;grid-row:6/span 3"><div class="label" style="color:var(--muted)">SAVE</div><p class="sub" data-edit style="margin-top:18px">저장해 두고<br>다음 작업 전에 보기</p></div>
+    <div class="card reveal" style="grid-column:5/span 4;grid-row:6/span 3"><div class="label">SHARE</div><p class="sub" data-edit style="margin-top:18px">함께 만드는 사람에게<br>보내기</p></div>
+    <div class="card reveal" style="grid-column:9/span 4;grid-row:6/span 3"><div class="label">TRY</div><p class="sub" data-edit style="margin-top:18px">첫 장을<br>숫자로 바꿔 보기</p></div>
+  </div>
+  <div class="pagenum">05 / 05</div>
+</section>
+
+</main>
+</div>
+<div class="edit-badge">EDIT · E로 끄기 · 자동 저장</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+  constructor(){
+    this.slides=[...document.querySelectorAll('.slide')];
+    this.current=0; this.stage=document.getElementById('deckStage');
+    this.setupStageScale(); this.setupKeyboardNav(); this.setupTouchNav(); this.setupWheel(); this.setupEdit();
+    const h=parseInt(location.hash.slice(1)||'1',10)-1; this.show(isNaN(h)?0:h);
+  }
+  setupStageScale(){
+    const scale=()=>{const f=Math.min(innerWidth/1920,innerHeight/1080);
+      this.stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`;};
+    scale(); addEventListener('resize',scale);
+  }
+  setupKeyboardNav(){
+    addEventListener('keydown',e=>{
+      if(document.body.classList.contains('edit-on')&&e.key!=='e'&&e.key!=='E'&&e.key!=='Escape')return;
+      if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();this.show(this.current+1);}
+      if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();this.show(this.current-1);}
+    });
+  }
+  setupTouchNav(){let x=null;addEventListener('touchstart',e=>x=e.touches[0].clientX);
+    addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)this.show(this.current+(d<0?1:-1));x=null;});}
+  setupWheel(){let t=0;addEventListener('wheel',e=>{const n=Date.now();if(n-t<600)return;t=n;this.show(this.current+(e.deltaY>0?1:-1));});}
+  setupEdit(){
+    const KEY='fs-deck-edits:'+location.pathname; const nodes=[...document.querySelectorAll('[data-edit]')];
+    try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');saved.forEach((h,i)=>{if(h&&nodes[i])nodes[i].innerHTML=h;});}catch(e){}
+    addEventListener('keydown',e=>{if(e.key!=='e'&&e.key!=='E')return;if(document.activeElement&&document.activeElement.isContentEditable&&e.key!=='Escape')return;
+      const on=document.body.classList.toggle('edit-on');nodes.forEach(n=>n.contentEditable=on);});
+    addEventListener('input',()=>localStorage.setItem(KEY,JSON.stringify(nodes.map(n=>n.innerHTML))));
+  }
+  show(i){this.current=Math.max(0,Math.min(i,this.slides.length-1));
+    this.slides.forEach((s,k)=>{s.classList.toggle('active',k===this.current);s.classList.toggle('visible',k===this.current);});
+    history.replaceState(null,'','#'+(this.current+1));}
+}
+/* PDF 내보내기(export-pdf.sh)는 window.presentation.goToSlide(i)로 장을 넘긴다 */
+window.presentation = new SlidePresentation();
+window.presentation.goToSlide = (i) => window.presentation.show(i);
+</script>
+</body>
+</html>
