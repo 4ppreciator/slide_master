@@ -13,3 +13,23 @@
 	path = skills/smintfy-skills
 	url = https://github.com/Smintfy/skills
 	shallow = true
+[submodule "skills/frontend-slides"]
+	path = skills/frontend-slides
+	url = https://github.com/zarazhangrui/frontend-slides
+	shallow = true
+[submodule "skills/huashu-design"]
+	path = skills/huashu-design
+	url = https://github.com/alchaincyf/huashu-design
+	shallow = true
+[submodule "skills/guizang-ppt"]
+	path = skills/guizang-ppt
+	url = https://github.com/op7418/guizang-ppt-skill
+	shallow = true
+[submodule "skills/kami"]
+	path = skills/kami
+	url = https://github.com/tw93/Kami
+	shallow = true
+[submodule "skills/presenton-claude-plugin"]
+	path = skills/presenton-claude-plugin
+	url = https://github.com/presenton/presenton-claude-plugin
+	shallow = true

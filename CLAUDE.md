@@ -2,7 +2,9 @@
 
 슬라이드, 카드뉴스, 캐러셀을 만드는 작업 공간. 외부 스킬은 `skills/` 아래 git 서브모듈로 두고,
 `.claude/skills/`에 링크해 프로젝트 스킬로 쓴다. 클라우드 세션 시작 시
-`.claude/hooks/session-start.sh`가 비어 있는 서브모듈을 받아 온다.
+`.claude/hooks/session-start.sh`가 비어 있는 서브모듈을 받아 오고, 스킬 스크립트에 필요한
+글꼴·Python·npm 패키지를 설치한다(이미 있으면 건너뛴다). 서브모듈 안의 파일은 고치지 않는다.
+환경에 맞추는 일은 시작 스크립트나 `tools/`의 래퍼로 한다.
 
 ## 스킬 메모
 
@@ -42,3 +44,41 @@
   `--no-sandbox`를 붙인다. 업데이트 확인 접속이 막혔다는 오류가 찍혀도 PNG는 정상으로 나온다.
   Playwright(`chromium.launch()` → `page.goto('file://...svg')` → `page.screenshot()`)로 찍어도 된다.
 - 색은 스킬이 정하지 않는다. 덱·카드뉴스 테마의 색을 `--iso-surface`, `--iso-ink`, `--iso-accent`에 넣는다.
+
+### frontend-slides (애니메이션 HTML 슬라이드, PPTX → 웹 변환)
+- 위치: `skills/frontend-slides`. 결과물은 의존성 없는 단일 HTML.
+- PDF 내보내기는 스킬의 `scripts/export-pdf.sh` 대신 `tools/frontend-slides-pdf.sh <deck.html> [out.pdf] [--compact]`를
+  쓴다. 원본 스크립트는 실행할 때마다 최신 Playwright를 설치하고 Chromium을 내려받으려 해서 이 환경과 충돌한다.
+  래퍼는 같은 내보내기 코드를 전역 Playwright로 돌린다.
+- Vercel 배포(`scripts/deploy.sh`)는 이 환경에서 쓰지 않는다. 배포는 사용자가 직접 하거나 따로 요청할 때만 한다.
+
+### huashu-design (원형·덱·인포그래픽, HTML → PDF·편집 가능한 PPTX·MP4)
+- 위치: `skills/huashu-design`. 스킬 문서의 `${CLAUDE_SKILL_DIR}`/`$HD`는 이 절대 경로로 바꿔 쓴다.
+- 편집 가능한 PPTX: `node scripts/export_deck_pptx.mjs --slides <장별 HTML 폴더> --out out.pptx`.
+  HTML 제약(글자는 `<p>`/`<h1>`~`<h6>` 안, CSS 그라데이션 금지 등)은 `references/editable-pptx.md`.
+- `node_modules`는 시작 스크립트가 만든다(pptxgenjs, pdf-lib + 전역 Playwright 링크). `npm install`을 직접 돌리지
+  않는다. lock 파일의 Playwright 1.59가 이 환경 브라우저와 맞지 않는다.
+- 이미지 생성은 `OPENAI_API_KEY`나 `ARK_API_KEY`가 있어야 한다. 음성(TTS)·AI 영상 평가는 火山引擎 키가 필요한
+  선택 기능이다. 키가 없으면 그 단계 없이 진행한다.
+
+### guizang-ppt (가로 넘김 단일 HTML 덱: 잡지풍·스위스풍)
+- 위치: `skills/guizang-ppt` (스킬 이름 `guizang-ppt-skill`). 스킬 문서의 `<SKILL_ROOT>`는 이 경로.
+- 검사: `node scripts/validate-swiss-deck.mjs`, `node scripts/validate-presenter-mode.mjs`.
+- 템플릿이 motion(cdn.jsdelivr.net)과 lucide(unpkg.com)를 CDN에서 불러온다. 두 곳이 막혀 있으면 이 환경의
+  스크린샷에는 애니메이션과 아이콘이 빠진다. 사용자 브라우저에서는 정상이다.
+
+### kami (문서·카드·슬라이드 조판, HTML → PDF)
+- 위치: `skills/kami/skills/kami` (저장소 전체는 `skills/kami`). 한국어 템플릿은 `assets/templates/*-ko.html`.
+- 카드뉴스에는 `social-cards-ko.html`(3:4 세로 카드)이 맞는다. 슬라이드 PDF는 `slides-weasy-ko.html`.
+- 점검: `python3 scripts/build.py --doctor`. 마무리 검증: `python3 scripts/build.py --deliver filled.html`.
+- 본명조(Source Han Serif KR)와 TsangerJinKai 글꼴은 저장소 `assets/fonts/`에서 시작 스크립트가 설치한다.
+  `ensure-fonts.sh`의 다운로드 미러는 막혀 있다. TsangerJinKai는 상업적 이용에 라이선스가 필요하다.
+- 서브모듈 안의 `.claude/rules/`와 `AGENTS.md`는 Kami를 개발하는 쪽의 규칙이라 여기서는 따르지 않는다.
+
+### presenton (Presenton 원격 서버로 PPTX·PDF·PNG 생성)
+- 위치: `skills/presenton-claude-plugin/skills/presenton`. MCP 서버는 프로젝트 `.mcp.json`의
+  `presenton`(https://api.presenton.ai/skills/mcp).
+- 이 스킬만 작업이 외부 서버에서 이뤄진다. 슬라이드 내용·이미지가 Presenton으로 전송되고, 미리보기 링크는
+  24시간 뒤 만료된다. 민감한 자료는 보내지 않는다.
+- 쓰려면 환경 네트워크에서 `api.presenton.ai`가 허용되고, 세션에서 MCP 서버가 연결돼 있어야 한다.
+  연결이 없으면 다른 엔진으로 몰래 바꾸지 말고 사용자에게 알린다.
