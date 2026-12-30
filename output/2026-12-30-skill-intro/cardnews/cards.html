@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>slide_master 스킬 키트 — 한 문장이면 된다 (카드뉴스 4:5 · 7장)</title>
+<!-- design-pick 웹 팩 web-risograph-print(모드 A)의 :root 토큰·SVG 필터·판 겹침 규칙을 4:5 카드로 옮겼다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#f3eee2; --ink:#1a1814; --on-ink:#f3eee2;
+  --pink:#ff4d8d; --blue:#2647e0; --yellow:#f2b417; --muted:#5e574c;
+  --f-display:"Archivo Black","Pretendard Variable",Pretendard,sans-serif;
+  --f-head:"Archivo","Pretendard Variable",Pretendard,sans-serif;
+  --f-body:"Archivo","Pretendard Variable",Pretendard,sans-serif;
+  --f-kr:"Pretendard Variable",Pretendard,"Archivo",sans-serif;
+  --mis:3px; --grain:.12; --dot:10px; --r:2px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#c9c4b8}
+body{padding:40px 0;font-synthesis:none}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+svg{display:block}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== 카드 4:5 ===== */
+.card{position:relative;width:1080px;height:1350px;margin:0 auto 40px;overflow:hidden;isolation:isolate;background:var(--paper);color:var(--ink);font:400 30px/1.55 var(--f-body);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+/* 그레인 — 팩 필수 효과(opacity .12, multiply, 200px 타일) */
+.card::after{content:"";position:absolute;inset:0;z-index:90;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .08 3 0 0 0 -.9'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/200px 200px}
+.in{position:absolute;inset:64px 72px 60px;display:flex;flex-direction:column}
+
+/* 색면 — 가장자리 흔들림 + 종이 반점 */
+.ink::before{content:"";position:absolute;inset:-14px;z-index:-1;background:var(--bgc);opacity:.92;filter:url(#ink)}
+.ink-b{--bgc:var(--blue);color:var(--on-ink)}
+.ink-p{--bgc:var(--pink);color:var(--ink)}
+.ink-y{--bgc:var(--yellow);color:var(--ink)}
+
+/* 재단선 */
+.cm{position:absolute;width:22px;height:22px;z-index:3}
+.cm::before,.cm::after{content:"";position:absolute;background:currentColor}
+.cm::before{left:0;right:0;height:1.5px}.cm::after{top:0;bottom:0;width:1.5px}
+.cm.a{left:26px;top:26px}.cm.a::before{top:0}.cm.a::after{left:0}
+.cm.b{right:26px;top:26px}.cm.b::before{top:0}.cm.b::after{right:0}
+.cm.c{left:26px;bottom:26px}.cm.c::before{bottom:0}.cm.c::after{left:0}
+.cm.d{right:26px;bottom:26px}.cm.d::before{bottom:0}.cm.d::after{right:0}
+
+/* 레지스트레이션 마크 ⊕ — 블루판 + 핑크판(어긋남) */
+.reg{width:30px;height:30px;flex:none;overflow:visible}
+.reg .rb{color:var(--blue);mix-blend-mode:multiply}
+.reg .rp{color:var(--pink);mix-blend-mode:multiply;transform:translate(1.8px,-1.4px)}
+.ink-b .reg .rb{color:var(--paper);mix-blend-mode:normal}
+
+/* 섹션 머리 */
+.sh{display:flex;align-items:center;gap:14px;border-top:3px solid currentColor;padding-top:16px}
+.sh .no{font:400 28px/1 var(--f-display)}
+.lbl{font:700 19px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.sh .pg{margin-left:auto;font:700 19px/1 var(--f-body);letter-spacing:.08em}
+
+/* 제목 — 채널 분리(종이: 블루+핑크 / 블루 면: 핑크 / 핑크 면: 블루 / 옐로 면: 핑크) */
+.h2{font:800 84px/1.12 var(--f-kr);letter-spacing:-.04em;text-shadow:3px 3px 0 var(--blue),-1.5px -1.5px 0 var(--pink)}
+.ink-b .h2{text-shadow:3px 3px 0 var(--pink)}
+.ink-p .h2{text-shadow:3px 3px 0 var(--blue)}
+.ink-y .h2{text-shadow:3px 3px 0 var(--pink)}
+.lead{font-size:31px;line-height:1.6}
+.mut{color:var(--muted)}
+.ink-b .mut{color:var(--on-ink);opacity:.86}
+.code{font:600 24px/1.4 var(--f-body);letter-spacing:.01em}
+
+/* 망점 — 원뿔 패턴 × 명암 지도 → 문턱 필터 */
+.ht{background:radial-gradient(circle,#fff,#000) 0 0/var(--dot) var(--dot),var(--shade,radial-gradient(closest-side,#fff 30%,#000));background-blend-mode:multiply}
+.mb{mix-blend-mode:multiply}
+.nw{white-space:nowrap}
+
+/* 바닥 줄 */
+.foot{margin-top:auto;display:flex;align-items:center;gap:16px;border-top:2px solid currentColor;padding-top:16px;font:700 19px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.foot .path{text-transform:none;letter-spacing:.02em;font-size:21px}
+.foot .nx{margin-left:auto;font-family:var(--f-kr);letter-spacing:0;text-transform:none;font-size:22px}
+
+/* ===== 01 표지 ===== */
+.c1 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;font:700 19px/1.35 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.c1 .meta span:last-child{text-align:right}
+.c1 .mid{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center}
+.word{position:relative;display:flex;flex-direction:column;font:400 330px/.8 var(--f-display);letter-spacing:-.03em}
+.word .w{display:block;mix-blend-mode:multiply;filter:url(#rough)}
+.word .w1{color:var(--blue);margin-left:-.05em}
+.word .w2{color:var(--pink);align-self:flex-end;margin-top:-.30em;margin-right:-.03em}
+.disc{position:absolute;left:52%;top:47%;width:560px;aspect-ratio:1;translate:-50% -50%;rotate:15deg;--shade:radial-gradient(closest-side,#fff 34%,#000 100%);filter:url(#ht-y);mix-blend-mode:multiply}
+.side{position:absolute;left:0;bottom:36px;z-index:2;display:grid;gap:10px;font:700 24px/1.3 var(--f-kr)}
+.side li{display:flex;align-items:center;gap:12px}
+.side i{width:18px;height:18px;flex:none}
+.side b{font:400 26px/1 var(--f-display)}
+.c1 .bot{border-top:3px solid var(--ink);padding-top:26px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:end}
+.c1 .bot .state{font:800 58px/1.16 var(--f-kr);letter-spacing:-.04em}
+.c1 .bot p{font-size:25px;line-height:1.55}
+.c1 .bot .nx{display:block;margin-top:14px;font:700 22px/1 var(--f-kr)}
+
+/* ===== 02 기본값 ===== */
+.c2 .h2{margin-top:48px}
+.c2 .lead{margin-top:28px;max-width:880px}
+.figs{margin-top:auto;margin-bottom:34px;display:grid}
+.figs>div{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:28px;border-top:2px solid var(--ink);padding:24px 0}
+.figs>div:last-child{border-bottom:2px solid var(--ink)}
+.figs dd{font:400 104px/.92 var(--f-display);letter-spacing:-.04em;white-space:nowrap}
+.figs dd small{font:800 34px/1 var(--f-kr);letter-spacing:-.02em;margin-left:8px}
+.figs dt b{display:block;font:800 34px/1.25 var(--f-kr);letter-spacing:-.02em}
+.figs dt span{display:block;font-size:25px;line-height:1.45;color:var(--muted)}
+.figs .hot dd{color:var(--blue);position:relative;z-index:0}
+.figs .hot dd::before{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:0;z-index:-1;color:var(--pink);mix-blend-mode:multiply;transform:translate(.045em,-.03em)}
+
+/* ===== 03 스킬 9개 (블루) ===== */
+.c3 .top{display:grid;grid-template-columns:430px 1fr;gap:20px;align-items:end;margin-top:30px}
+.giant{position:relative;display:inline-block;font:400 720px/.74 var(--f-display);letter-spacing:-.05em;margin-left:-.06em}
+.giant .kn{position:relative;display:inline-block;color:var(--paper);filter:url(#rough)}
+.giant .kn::before{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:0;z-index:-1;color:var(--pink);mix-blend-mode:multiply;transform:translate(.03em,.025em)}
+.c3 .h2{font-size:78px}
+.c3 .top p{margin-top:24px;font-size:28px;line-height:1.55}
+.groups{margin-top:64px;display:grid;gap:0}
+.groups>div{display:grid;grid-template-columns:250px 1fr;gap:24px;border-top:2px solid currentColor;padding:26px 0}
+.groups b{font:800 32px/1.3 var(--f-kr)}
+.groups b em{font:400 40px/1 var(--f-display);font-style:normal;margin-left:10px}
+.groups ul{display:flex;flex-wrap:wrap;gap:8px 12px}
+.groups li{font:700 27px/1.2 var(--f-body);padding:10px 14px 9px;border:2px solid currentColor;border-radius:var(--r)}
+.bar{display:flex;gap:5px;height:56px;margin-top:14px}
+.bar span{flex:var(--v) 1 0}
+.bar .b1{background:var(--paper)}
+.bar .b2{background:radial-gradient(circle,var(--paper) 2.4px,transparent 3px) 0 0/8px 8px}
+.bar-key{display:flex;gap:28px;margin-top:14px;font-size:24px}
+.bar-key i{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-1px}
+
+/* ===== 04 요청 → 결과 ===== */
+.c4 .h2{margin-top:48px}
+.rows{margin-top:52px;display:grid}
+.row{display:grid;grid-template-columns:1fr 110px;grid-template-rows:auto auto;column-gap:22px;row-gap:6px;border-top:2px solid var(--ink);padding:20px 0 22px}
+.row:last-child{border-bottom:2px solid var(--ink)}
+.row q{font:800 38px/1.3 var(--f-kr);letter-spacing:-.03em;quotes:"“" "”"}
+.row .chip{grid-row:1/3;grid-column:2;align-self:center;justify-self:end;min-width:100px;padding:9px 0 8px;text-align:center;font:800 22px/1 var(--f-body);letter-spacing:.06em;border-radius:var(--r)}
+.row p{font-size:25px;line-height:1.45;color:var(--muted)}
+.row p b{color:var(--ink);font-weight:700}
+.ch-p{background:var(--pink);color:var(--ink)}
+.ch-b{background:var(--blue);color:var(--on-ink)}
+.ch-y{background:var(--yellow);color:var(--ink)}
+.ch-k{background:var(--ink);color:var(--paper)}
+.ch-o{border:2px solid var(--ink);color:var(--ink)}
+.c4 .tail{margin-top:30px;font:700 27px/1.5 var(--f-kr)}
+
+/* ===== 05 디자인 팩 (핑크) ===== */
+.c5 .h2{margin-top:44px}
+.c5 .lead{margin-top:24px;font-size:28px;max-width:900px}
+.slots{margin-top:40px;display:grid;grid-template-columns:572px 1fr;grid-template-rows:1fr 1fr;gap:16px;height:460px}
+.slot{position:relative;background:var(--blue);overflow:hidden;outline:2px solid var(--ink);outline-offset:-2px}
+.slot img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen}
+.slot.big{grid-row:1/3}
+.slot.big img{object-position:left center}
+.slots figcaption{position:absolute;left:0;bottom:0;padding:8px 12px 7px;background:var(--paper);color:var(--ink);font:700 18px/1.2 var(--f-body);letter-spacing:.02em}
+.packs{margin-top:auto;margin-bottom:30px}
+.packs .pbar{display:flex;gap:4px;height:84px;border:2px solid var(--ink)}
+.packs .pbar span{position:relative;flex:var(--v) 1 0;display:flex;align-items:flex-end;padding:10px 12px;font:800 22px/1 var(--f-kr)}
+.packs .s1{background:var(--blue);color:var(--on-ink)}
+.packs .s2{background:radial-gradient(circle,var(--ink) 2.3px,transparent 2.9px) 0 0/8px 8px}
+.packs .s3{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 8px)}
+.packs .s2 em,.packs .s3 em{background:var(--pink);padding:4px 6px}
+.packs .pbar em{font-style:normal}
+.packs .pbar b{font:400 34px/1 var(--f-display);margin-left:8px}
+.packs .pkey{display:flex;justify-content:space-between;margin-top:12px;font-size:23px}
+
+/* ===== 06 검사 ===== */
+.c6 .top{position:relative;display:grid;grid-template-columns:560px 1fr;gap:24px;align-items:end;margin-top:34px}
+.c6 .top .giant2{position:relative;font:400 350px/.74 var(--f-display);letter-spacing:-.05em;margin-left:-.05em}
+.giant2 .kn{position:relative;z-index:0;display:inline-block;color:var(--blue);filter:url(#rough)}
+.giant2 .kn::before{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:0;z-index:-1;color:var(--pink);mix-blend-mode:multiply;transform:translate(.03em,-.022em)}
+.disc2{position:absolute;left:330px;top:52%;width:420px;aspect-ratio:1;translate:-50% -50%;rotate:-12deg;--shade:radial-gradient(closest-side,#fff 30%,#000 100%);filter:url(#ht-y);mix-blend-mode:multiply;z-index:-1}
+.c6 .h2{font-size:72px}
+.c6 .top .mut{margin-top:18px;font-size:26px}
+.fixes{margin-top:48px;display:grid}
+.fix{display:grid;grid-template-columns:330px 1fr;gap:26px;border-top:2px solid var(--ink);padding:24px 0}
+.fix:last-child{border-bottom:2px solid var(--ink)}
+.fix dt{font:400 46px/1.05 var(--f-display);letter-spacing:-.03em;white-space:nowrap}
+.fix dt small{display:block;margin-top:10px;font:700 18px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fix dd{font-size:25px;line-height:1.5}
+.fix dd b{font-weight:800}
+.c6 .note{margin-top:16px;font-size:21px;color:var(--muted)}
+
+/* ===== 07 부탁하는 법 (옐로) ===== */
+.c7 .h2{margin-top:44px}
+.asks{margin-top:56px;display:grid;gap:34px;justify-items:start}
+.ask{position:relative;padding:26px 34px 28px;background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--pink);font:800 40px/1.25 var(--f-kr);letter-spacing:-.03em}
+.ask:nth-child(2){margin-left:90px;box-shadow:6px 6px 0 var(--blue)}
+.ask:nth-child(3){margin-left:30px}
+.ask small{display:block;margin-top:8px;font:600 22px/1.3 var(--f-kr);letter-spacing:0;color:var(--muted)}
+.where{margin-top:auto;display:grid;border-top:3px solid var(--ink)}
+.where>div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1.5px solid var(--ink);font-size:25px;line-height:1.35}
+.where b{font:700 19px/1.6 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.tailbar{margin-top:26px;display:flex;align-items:center;gap:14px;font:700 17px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.cbar{display:flex}
+.cbar i{position:relative;width:34px;height:22px}
+.cbar i+i{margin-left:2px}
+.cbar .ov::before,.cbar .ov::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply}
+.cbar .ov::before{background:var(--a)}.cbar .ov::after{background:var(--b)}
+.tailbar .slug{margin-left:auto}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ht-p" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0"/><feComponentTransfer result="t"><feFuncA type="discrete" tableValues="0 1 1 1"/></feComponentTransfer><feFlood style="flood-color:var(--pink)"/><feComposite in2="t" operator="in"/></filter>
+    <filter id="ht-b" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0"/><feComponentTransfer result="t"><feFuncA type="discrete" tableValues="0 1 1 1"/></feComponentTransfer><feFlood style="flood-color:var(--blue)"/><feComposite in2="t" operator="in"/></filter>
+    <filter id="ht-y" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0"/><feComponentTransfer result="t"><feFuncA type="discrete" tableValues="0 1 1 1"/></feComponentTransfer><feFlood style="flood-color:var(--yellow)"/><feComposite in2="t" operator="in"/></filter>
+    <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="ink" x="-1%" y="-1%" width="102%" height="102%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="8" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="5" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -12.5 0 0 0 10.2" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+    <symbol id="reg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 0v24M0 12h24" stroke="currentColor" stroke-width="1.5"/></symbol>
+  </defs>
+</svg>
+
+<!-- 01 표지 -->
+<article class="card c1" aria-label="1장 표지">
+  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+  <div class="in">
+    <div class="meta"><span>Slide_master</span><span>Skill kit · 2026.12</span><span>4:5 · 7 cards</span><span>01 / 07</span></div>
+    <div class="mid">
+      <div class="disc ht" aria-hidden="true"></div>
+      <h1 class="word" aria-label="Ask once — 한 번만 말하면 된다"><span class="w w1" aria-hidden="true">Ask</span><span class="w w2" aria-hidden="true">once</span></h1>
+      <ul class="side">
+        <li><i style="background:var(--blue)"></i>스킬 <b>9</b></li>
+        <li><i style="background:var(--pink)"></i>디자인 팩 <b>122</b></li>
+        <li><i style="background:var(--yellow)"></i>모션 효과 <b>637</b></li>
+      </ul>
+    </div>
+    <div class="bot">
+      <p class="state">스킬 이름을 몰라도<br>한 문장이면 만든다.</p>
+      <div><p>PPT·카드뉴스·캐러셀을 만드는 slide_master 스킬 키트, 부탁하는 법 일곱 장.</p><span class="nx">넘겨서 보기 →</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- 02 기본값 -->
+<article class="card c2" aria-label="2장 기본값">
+  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+  <div class="in">
+    <div class="sh"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg><span class="no">02</span><span class="lbl">Defaults · 기본값</span><span class="pg">02 / 07</span></div>
+    <h2 class="h2">말하지 않은 것은<br>기본값이 채운다</h2>
+    <p class="lead mut">형식·크기·분량·디자인을 몰라도 된다. 요청에 나온 말로 형식을 정하고, 나머지는 정해 둔 값으로 시작한다.</p>
+    <dl class="figs">
+      <div><dd>4:5</dd><dt><b>크기</b><span>카드뉴스·캐러셀은 1080×1350</span></dt></div>
+      <div><dd>6—8<small>장</small></dd><dt><b>분량</b><span>표지 → 장마다 메시지 하나 → 마지막 장</span></dt></div>
+      <div class="hot"><dd data-t="122">122</dd><dt><b>디자인</b><span>팩 하나를 골라 그 명세대로 만든다</span></dt></div>
+      <div><dd>1<small>번</small></dd><dt><b>질문</b><span>형식이 갈릴 때만, 최대 한 번 묻는다</span></dt></div>
+    </dl>
+    <div class="foot"><span>Slide_master · 스킬 키트</span><span class="nx">넘겨서 보기 →</span></div>
+  </div>
+</article>
+
+<!-- 03 스킬 9개 (블루 색면) -->
+<article class="card c3 ink ink-b" aria-label="3장 스킬 9개">
+  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+  <div class="in">
+    <div class="sh"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg><span class="no">03</span><span class="lbl">Skills · 스킬</span><span class="pg">03 / 07</span></div>
+    <div class="top">
+      <p aria-hidden="true"><span class="giant"><span class="kn" data-t="9">9</span></span></p>
+      <div>
+        <h2 class="h2">아홉 개 중<br>맞는 것을<br>고른다</h2>
+        <p>길잡이 slide-studio가 요청을 읽고 엔진과 조각을 정한다.</p>
+      </div>
+    </div>
+    <div class="groups">
+      <div><b>덱·카드 엔진<em>6</em></b><ul><li>design-pick</li><li>frontend-slides</li><li>guizang-ppt</li><li>huashu-design</li><li>kami</li><li>presenton</li></ul></div>
+      <div><b>들어가는 조각<em>3</em></b><ul><li>awesome-ai-viz</li><li>awesome-ai-motion</li><li>isometric</li></ul></div>
+    </div>
+    <div class="bar" role="img" aria-label="스킬 9개: 엔진 6, 조각 3"><span class="b1" style="--v:6"></span><span class="b2" style="--v:3"></span></div>
+    <div class="bar-key"><span><i style="background:var(--paper)"></i>엔진 6 — 완성 결과물을 낸다</span><span><i style="background:radial-gradient(circle,var(--paper) 2.4px,transparent 3px) 0 0/8px 8px;outline:1px solid var(--paper)"></i>조각 3 — 차트·모션·도해</span></div>
+    <div class="foot"><span class="path">.claude/skills/slide-studio</span><span class="nx">넘겨서 보기 →</span></div>
+  </div>
+</article>
+
+<!-- 04 요청 → 결과 -->
+<article class="card c4" aria-label="4장 이렇게 말하면">
+  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+  <div class="in">
+    <div class="sh"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg><span class="no">04</span><span class="lbl">Requests · 이렇게 말하면</span><span class="pg">04 / 07</span></div>
+    <h2 class="h2">말에 나온 형식대로<br>엔진이 바뀐다</h2>
+    <div class="rows">
+      <div class="row"><q>인스타에 올릴 카드뉴스</q><span class="chip ch-p">PNG</span><p><b>4:5 카드 6—8장</b> · HTML 카드 + 차트 조각</p></div>
+      <div class="row"><q>다음 주 발표자료, 수정할 수 있게</q><span class="chip ch-b">PPTX</span><p><b>16:9 편집형 PPTX</b> · design-pick PPT 팩</p></div>
+      <div class="row"><q>링크로 공유할 발표</q><span class="chip ch-y">HTML</span><p><b>웹 덱 + PDF</b> · frontend-slides · guizang-ppt</p></div>
+      <div class="row"><q>움직이는 표지 하나</q><span class="chip ch-k">MP4</span><p><b>4:5 클립 + GIF</b> · awesome-ai-motion</p></div>
+      <div class="row"><q>장비 구조를 그림으로</q><span class="chip ch-o">SVG</span><p><b>아이소메트릭 도해</b> · isometric</p></div>
+    </div>
+    <p class="c4 tail">형식을 말하지 않으면 편집형 PPTX 16:9로 만든다.</p>
+    <div class="foot"><span>Slide_master · 스킬 키트</span><span class="nx">넘겨서 보기 →</span></div>
+  </div>
+</article>
+
+<!-- 05 디자인 팩 (핑크 색면) -->
+<article class="card c5 ink ink-p" aria-label="5장 디자인 팩">
+  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+  <div class="in">
+    <div class="sh"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg><span class="no">05</span><span class="lbl">Packs · 디자인 팩</span><span class="pg">05 / 07</span></div>
+    <h2 class="h2">디자인은<br>122개 팩에서 고른다</h2>
+    <p class="lead">팩 하나를 골라 색·글꼴·배치·하지 말 것까지 명세대로 만든다. 이 카드도, 함께 만든 PPT도 팩에서 나왔다.</p>
+    <div class="slots">
+      <figure class="slot big"><img src="img/pack-folio.webp" alt="ppt-folio-portfolio-keynote 팩 표지"><figcaption>ppt-folio-portfolio-keynote · 함께 만든 PPT</figcaption></figure>
+      <figure class="slot"><img src="img/pack-riso.webp" alt="web-risograph-print 팩 미리보기"><figcaption>web-risograph-print · 이 카드</figcaption></figure>
+      <figure class="slot"><img src="img/pack-editorial.webp" alt="ppt-editorial-magazine 팩 표지"><figcaption>ppt-editorial-magazine · 샘플 덱</figcaption></figure>
+    </div>
+    <div class="packs">
+      <div class="pbar" role="img" aria-label="디자인 팩 122개: PPT 60, 웹 30, HTML 발표 32"><span class="s1" style="--v:60">PPT<b>60</b></span><span class="s2" style="--v:30"><em>웹<b>30</b></em></span><span class="s3" style="--v:32"><em>HTML 발표<b>32</b></em></span></div>
+      <div class="pkey"><span>PPT 팩은 편집형 template.pptx를 품고 있다</span><span>60 + 30 + 32 = 122</span></div>
+    </div>
+    <div class="foot"><span>design-pick · design-diversity</span><span class="nx">넘겨서 보기 →</span></div>
+  </div>
+</article>
+
+<!-- 06 검사 -->
+<article class="card c6" aria-label="6장 넘기기 전에 본다">
+  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+  <div class="in">
+    <div class="sh"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg><span class="no">06</span><span class="lbl">Checked · 넘기기 전에</span><span class="pg">06 / 07</span></div>
+    <div class="top">
+      <div class="disc2 ht" aria-hidden="true"></div>
+      <p class="giant2" aria-hidden="true"><span class="kn" data-t="34">34</span></p>
+      <div>
+        <h2 class="h2">렌더해서<br>직접 본 뒤<br>넘긴다</h2>
+        <p class="mut">스킬 9개를 같은 원고로 돌리며 막힌 곳 34건을 고쳐 지침에 적었다.</p>
+      </div>
+    </div>
+    <dl class="fixes">
+      <div class="fix"><dt>39%→74%<small>awesome-ai-viz</small></dt><dd>막대 조각이 독립된 비율을 <b>전체의 몫</b>으로 그렸다. 데이터에 <b>show: "value"</b>를 넣어 값 그대로 찍었다.</dd></div>
+      <div class="fix"><dt>16:9→4:5<small>awesome-ai-motion</small></dt><dd>렌더러에 크기 옵션이 없다. HTML의 <b class="nw">data-size="1080x1350"</b>으로 세로 클립을 찍었다.</dd></div>
+      <div class="fix"><dt>Layout<small>design-pick</small></dt><dd>PPT 팩의 가상 브랜드 문구는 슬라이드가 아니라 <b>레이아웃</b>에 있다. 레이아웃 글자까지 바꾼다.</dd></div>
+      <div class="fix"><dt>Noto KR<small>presenton</small></dt><dd>내보내기 검사기는 <b>Google Fonts 글꼴 시트</b>만 받는다. 한국어 글꼴을 Noto Sans KR로 바꿔 통과했다.</dd></div>
+    </dl>
+    <p class="note">차트 숫자는 공통 원고의 가상 예시 데이터. 전체 기록은 samples/test-log.md.</p>
+    <div class="foot"><span>Slide_master · 스킬 키트</span><span class="nx">넘겨서 보기 →</span></div>
+  </div>
+</article>
+
+<!-- 07 부탁하는 법 (옐로 색면) -->
+<article class="card c7 ink ink-y" aria-label="7장 이렇게 부탁한다">
+  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+  <div class="in">
+    <div class="sh"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg><span class="no">07</span><span class="lbl">Ask · 부탁하는 법</span><span class="pg">07 / 07</span></div>
+    <h2 class="h2">이제 이렇게<br>한 문장으로 부탁한다</h2>
+    <div class="asks">
+      <p class="ask">이거 카드뉴스로 만들어 줘<small>→ 4:5 카드 6—8장, PNG + PDF</small></p>
+      <p class="ask">다음 주 발표자료, 수정할 수 있게<small>→ 편집형 PPTX 16:9, 8—12장</small></p>
+      <p class="ask">아까 거 좀 더 세련되게<small>→ 고른 팩의 '하지 말 것'과 '납품 전 점검'으로 다시 본다</small></p>
+    </div>
+    <div class="where">
+      <div><b>Guide</b><span>.claude/skills/slide-studio/SKILL.md</span></div>
+      <div><b>Samples</b><span>samples/ · 스킬별 결과물 10세트</span></div>
+      <div><b>Log</b><span>samples/test-log.md · 시행착오 34건</span></div>
+    </div>
+    <div class="tailbar">
+      <svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg>
+      <span class="cbar" aria-hidden="true"><i style="background:var(--pink)"></i><i style="background:var(--blue)"></i><i style="background:var(--paper)"></i><i class="ov" style="--a:var(--pink);--b:var(--blue)"></i><i class="ov" style="--a:var(--blue);--b:var(--paper)"></i></span>
+      <svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><use href="#reg" class="rb"/><use href="#reg" class="rp"/></svg>
+      <span class="slug">Slide_master — skill kit 2026 · 4:5 · 07/07</span>
+    </div>
+  </div>
+</article>
+</body>
+</html>

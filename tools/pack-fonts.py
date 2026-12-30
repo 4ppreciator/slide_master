@@ -38,7 +38,7 @@ def pack_fonts(slug):
     if not os.path.exists(meta):
         sys.exit(f'팩이 없다: {slug}')
     text = open(meta, encoding='utf-8').read()
-    block = re.search(r'^fonts:\n((?:\s+-.*\n)+)', text, re.M)
+    block = re.search(r'^fonts:\n((?:[ \t]*-.*\n)+)', text, re.M)  # 항목이 0열에서 시작하는 팩도 있다
     if not block:
         return []
     return re.findall(r'name:\s*"?([^,"}]+?)"?\s*[,}]', block.group(1))

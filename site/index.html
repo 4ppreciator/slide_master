@@ -44,6 +44,16 @@ button:focus-visible,a:focus-visible,.rail:focus-visible{outline:3px solid var(-
 .links a{color:#c9c4b8;text-decoration:none;border-bottom:1px solid #4a4a4a;padding-block:6px}
 .links a:hover{color:#fff;border-color:var(--acc)}
 .sec-lede{margin-top:12px;color:var(--muted);max-width:68ch}
+.show{margin-top:36px}
+.show+.show{margin-top:48px}
+.show-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap}
+.show-head p{color:var(--muted);font-size:15px;margin-top:6px;max-width:72ch}
+.dl{display:flex;gap:10px;flex-wrap:wrap}
+.dl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:600;text-decoration:none;background:var(--soft)}
+.dl a:hover{border-color:var(--acc);color:var(--acc-ink)}
+.show .shots{margin-top:16px}
+.dl-msg{flex-basis:100%;font-size:13px;color:var(--muted);text-align:right}
+.dl[hidden]{display:none}
 .inv{margin-top:28px;border-top:2px solid var(--ink)}
 .inv a{display:grid;grid-template-columns:120px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .inv a:hover h3{color:var(--acc-ink)}
@@ -131,6 +141,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
     </div>
 
     <nav class="links" aria-label="페이지 안 이동">
+      <a href="#showcase">소개 PPT·카드뉴스</a>
       <a href="#skills">스킬 9개와 결과</a>
       <a href="#ask">이렇게 말하면 이렇게 만들어요</a>
       <a href="#tools">새로 만든 도구</a>
@@ -140,6 +151,35 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 </header>
 
 <main>
+  <section class="band" id="showcase">
+    <div class="wrap">
+      <h2>이 스킬들로 스킬 키트 소개 PPT와 카드뉴스를 만들었어요</h2>
+      <p class="sec-lede">“ppt캐러셀 스킬을 소개하는 PPT와 카드뉴스 하나씩” 한 문장만 받고, 형식·크기·디자인·엔진은 지침 기본값과 design-pick 팩으로 정했습니다. 장 안의 개수는 모두 저장소에서 센 실제 값입니다(차트 조각 장의 막대 숫자만 공통 원고의 가상 예시).</p>
+
+      <div class="show">
+        <div class="show-head">
+          <div>
+            <h3>편집 가능한 PPTX 12장 · 16:9</h3>
+            <p>design-pick PPT 팩 <code>ppt-folio-portfolio-keynote</code>의 원형 PPTX에서 글자·차트 데이터·순서만 바꾸고, 작품 칸에는 실제 샘플 결과물을 넣었습니다. 글꼴 Plus Jakarta Sans·Pretendard·IBM Plex Mono(OFL). LibreOffice로 렌더해 명세 10절 점검.</p>
+          </div>
+          <div class="dl"><a href="files/skill-kit-deck.pptx" download="slide_master-skill-kit.pptx">PPTX 받기</a><a href="files/skill-kit-deck.pdf" download="slide_master-skill-kit.pdf">PDF 받기</a></div>
+        </div>
+        <div class="shots rail" tabindex="0" aria-label="소개 PPT 12장, 좌우로 넘기기"><figure><img src="img/showcase/slide-01.webp" alt="소개 PPT 1장: 표지" width="1280" height="720" decoding="async"><figcaption>1. 표지</figcaption></figure><figure><img src="img/showcase/slide-02.webp" alt="소개 PPT 2장: 인덱스와 컨택트 시트" width="1280" height="720" decoding="async"><figcaption>2. 인덱스와 컨택트 시트</figcaption></figure><figure><img src="img/showcase/slide-03.webp" alt="소개 PPT 3장: 선언(다크 간지)" width="1280" height="720" decoding="async"><figcaption>3. 선언(다크 간지)</figcaption></figure><figure><img src="img/showcase/slide-04.webp" alt="소개 PPT 4장: 시행착오 34건" width="1280" height="720" decoding="async"><figcaption>4. 시행착오 34건</figcaption></figure><figure><img src="img/showcase/slide-05.webp" alt="소개 PPT 5장: 결과물 여섯 벌" width="1280" height="720" decoding="async"><figcaption>5. 결과물 여섯 벌</figcaption></figure><figure><img src="img/showcase/slide-06.webp" alt="소개 PPT 6장: 케이스 01 design-pick" width="1280" height="720" decoding="async"><figcaption>6. 케이스 01 design-pick</figcaption></figure><figure><img src="img/showcase/slide-07.webp" alt="소개 PPT 7장: 케이스 02 차트를 고친 기록" width="1280" height="720" decoding="async"><figcaption>7. 케이스 02 차트를 고친 기록</figcaption></figure><figure><img src="img/showcase/slide-08.webp" alt="소개 PPT 8장: 케이스 03 4:5 모션 클립" width="1280" height="720" decoding="async"><figcaption>8. 케이스 03 4:5 모션 클립</figcaption></figure><figure><img src="img/showcase/slide-09.webp" alt="소개 PPT 9장: 이 덱을 만든 요청" width="1280" height="720" decoding="async"><figcaption>9. 이 덱을 만든 요청</figcaption></figure><figure><img src="img/showcase/slide-10.webp" alt="소개 PPT 10장: 스킬 지도 2×2" width="1280" height="720" decoding="async"><figcaption>10. 스킬 지도 2×2</figcaption></figure><figure><img src="img/showcase/slide-11.webp" alt="소개 PPT 11장: 형식별 기본값" width="1280" height="720" decoding="async"><figcaption>11. 형식별 기본값</figcaption></figure><figure><img src="img/showcase/slide-12.webp" alt="소개 PPT 12장: 다음 스킬 №10" width="1280" height="720" decoding="async"><figcaption>12. 다음 스킬 №10</figcaption></figure></div>
+      </div>
+
+      <div class="show">
+        <div class="show-head">
+          <div>
+            <h3>카드뉴스 4:5 · 7장</h3>
+            <p>design-pick 웹 팩 <code>web-risograph-print</code>의 잉크 세 가지·망점·어긋난 판·⊕를 HTML 카드로 옮기고 <code>tools/cards-to-png.cjs</code>로 1080×1350 PNG를 뽑았습니다. 글꼴 Archivo·Pretendard.</p>
+          </div>
+          <div class="dl"><a href="files/skill-kit-cardnews.pdf" download="slide_master-skill-kit-cardnews.pdf">카드 PDF 받기</a></div>
+        </div>
+        <div class="shots rail" tabindex="0" aria-label="소개 카드뉴스 7장, 좌우로 넘기기"><figure><img src="img/showcase/card-1.webp" alt="소개 카드뉴스 1장: 표지 Ask once" width="864" height="1080" decoding="async"><figcaption>1. 표지 Ask once</figcaption></figure><figure><img src="img/showcase/card-2.webp" alt="소개 카드뉴스 2장: 말하지 않은 것은 기본값이" width="864" height="1080" decoding="async"><figcaption>2. 말하지 않은 것은 기본값이</figcaption></figure><figure><img src="img/showcase/card-3.webp" alt="소개 카드뉴스 3장: 스킬 9개 중 고른다" width="864" height="1080" decoding="async"><figcaption>3. 스킬 9개 중 고른다</figcaption></figure><figure><img src="img/showcase/card-4.webp" alt="소개 카드뉴스 4장: 말에 나온 형식대로" width="864" height="1080" decoding="async"><figcaption>4. 말에 나온 형식대로</figcaption></figure><figure><img src="img/showcase/card-5.webp" alt="소개 카드뉴스 5장: 디자인 팩 122개" width="864" height="1080" decoding="async"><figcaption>5. 디자인 팩 122개</figcaption></figure><figure><img src="img/showcase/card-6.webp" alt="소개 카드뉴스 6장: 렌더해서 본 뒤 넘긴다" width="864" height="1080" decoding="async"><figcaption>6. 렌더해서 본 뒤 넘긴다</figcaption></figure><figure><img src="img/showcase/card-7.webp" alt="소개 카드뉴스 7장: 한 문장으로 부탁한다" width="864" height="1080" decoding="async"><figcaption>7. 한 문장으로 부탁한다</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="skills">
     <div class="wrap">
       <h2>스킬 9개 모두 결과물이 나왔고, 검사기가 있는 스킬은 전부 통과했어요</h2>
@@ -215,7 +255,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
   </section>
 </main>
 
-<footer class="band"><div class="wrap">모든 차트와 숫자는 테스트용으로 지어낸 가상 예시 데이터입니다. 2026년 12월 30일 테스트.</div></footer>
+<footer class="band"><div class="wrap">스킬 샘플의 차트와 숫자는 테스트용으로 지어낸 가상 예시 데이터입니다. 소개 PPT·카드뉴스의 개수는 저장소에서 센 실제 값입니다. 2026년 12월 30일.</div></footer>
 
 <script>
 {
@@ -362,6 +402,37 @@ document.addEventListener('click', (e) => {
   const done = (t) => { b.textContent = t; setTimeout(() => { b.textContent = '복사'; }, 1500); };
   try { navigator.clipboard.writeText(b.dataset.copy).then(() => done('복사됨'), () => done('실패')); } catch (err) { done('실패'); }
 });
+
+// 받기 버튼: 아티팩트 뷰어 안에서는 downloads 기능으로 저장하고, 파일로 열면 일반 링크로 둔다.
+const dls = document.querySelectorAll('.dl');
+if (window.claude && typeof window.claude.use === 'function') {
+  dls.forEach((d) => { d.hidden = true; });
+  window.claude.use('downloads').then((downloads) => {
+    if (!downloads) return;
+    dls.forEach((d) => {
+      d.hidden = false;
+      const msg = document.createElement('span');
+      msg.className = 'dl-msg';
+      msg.setAttribute('aria-live', 'polite');
+      d.append(msg);
+      d.querySelectorAll('a').forEach((a) => a.addEventListener('click', async (e) => {
+        e.preventDefault();
+        msg.textContent = '';
+        try {
+          const res = await fetch(a.getAttribute('href'));
+          if (!res.ok) throw { code: 'fetch' };
+          await downloads.save({ filename: a.getAttribute('download'), data: await res.blob() });
+        } catch (err) {
+          const code = err && err.code;
+          if (code === 'declined') return;
+          msg.textContent = code === 'rate_limited' ? '저장 창이 이미 열려 있어요. 잠시 뒤 다시 눌러 주세요.'
+            : code === 'host_unavailable' ? '이 앱에서는 저장할 수 없어요. 브라우저나 컴퓨터에서 열어 주세요.'
+            : '파일을 저장하지 못했어요.';
+        }
+      }));
+    });
+  });
+}
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vids = document.querySelectorAll('video.mv');
